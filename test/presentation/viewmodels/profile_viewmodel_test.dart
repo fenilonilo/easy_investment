@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:easy_finance/presentation/viewmodels/profile_viewmodel.dart';
+import 'package:easy_finance/presentation/viewmodels/home_viewmodel.dart';
 import 'package:easy_finance/data/repositories/watchlist_repository_impl.dart';
 import 'package:easy_finance/data/repositories/asset_repository_impl.dart';
 import 'package:easy_finance/data/datasources/user_storage_service.dart';
@@ -149,6 +151,23 @@ void main() {
       expect(state.successMessage, 'Watchlist atualizada!');
       expect(state.saving, false);
       verify(() => mockWatchlist.addAssets(any())).called(1);
+    });
+
+    test('saveChanges com mudanca recarrega a Home', () async {
+      SharedPreferences.setMockInitialValues({});
+      when(() => mockWatchlist.addAssets(any())).thenAnswer((_) async {});
+
+      final container = buildContainer();
+      container.read(profileNotifierProvider);
+      container.read(homeNotifierProvider);
+      await Future.delayed(Duration.zero);
+      clearInteractions(mockWatchlist);
+
+      const asset = AssetModel(ticker: 'AAPL', name: 'Apple', iconUrl: '');
+      container.read(profileNotifierProvider.notifier).addAsset(asset);
+      await container.read(profileNotifierProvider.notifier).saveChanges();
+
+      verify(() => mockWatchlist.getWatchlist()).called(1);
     });
 
     test('saveChanges with toRemove items calls removeAssets', () async {

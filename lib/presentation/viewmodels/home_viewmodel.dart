@@ -84,6 +84,9 @@ class HomeNotifier extends StateNotifier<HomeState> {
 
       final watchlist = await watchlistRepo.getWatchlist();
       final ordered = await _applyOrder(watchlist);
+      // load/_loadNews podem terminar depois do dispose (logout, recarga
+      // disparada pelo Perfil ou pelo chat): aí não há state para escrever.
+      if (!mounted) return;
 
       if (ordered.isEmpty) {
         state = state.copyWith(
@@ -103,6 +106,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
       }));
       final histResults = await _fetchHistories(
           assetRepo, ordered.map((a) => a.ticker).toList(), period);
+      if (!mounted) return;
 
       final results = quoteResults.whereType<AssetQuoteModel>().toList();
       final failed = [
@@ -121,6 +125,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
 
       _loadNews(ordered.map((a) => a.ticker).toList());
     } catch (e) {
+      if (!mounted) return;
       // Refresh falho (ex.: back offline) mantém os dados já exibidos;
       // a view mostra o erro como banner.
       state = state.copyWith(
@@ -157,6 +162,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
               return <NewsItemModel>[];
             })),
       );
+      if (!mounted) return;
       final flat = allNews.expand((n) => n).toList()
         ..sort((a, b) =>
             b.providerPublishTime.compareTo(a.providerPublishTime));
@@ -166,6 +172,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
           newsError: failures == tickers.length && flat.isEmpty,
           error: state.error);
     } catch (_) {
+      if (!mounted) return;
       state = state.copyWith(
           newsLoading: false, newsError: true, error: state.error);
     }

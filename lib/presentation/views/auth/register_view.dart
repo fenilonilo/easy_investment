@@ -18,6 +18,9 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
   final _nameCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
   final _pwdCtrl = TextEditingController();
+  // A data precisa ir no controller: como hintText ela some quando o campo
+  // tem label e não está focado, e o usuário não vê o que escolheu.
+  final _birthDateCtrl = TextEditingController();
   DateTime? _birthDate;
   String _investorProfile = 'CONSERVATIVE';
   bool _obscure = true;
@@ -27,6 +30,7 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
     _nameCtrl.dispose();
     _emailCtrl.dispose();
     _pwdCtrl.dispose();
+    _birthDateCtrl.dispose();
     super.dispose();
   }
 
@@ -39,7 +43,13 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
       firstDate: DateTime(1920),
       lastDate: DateTime(now.year - 18),
     );
-    if (picked != null) setState(() => _birthDate = picked);
+    if (picked != null) {
+      setState(() {
+        _birthDate = picked;
+        _birthDateCtrl.text = '${picked.day.toString().padLeft(2, '0')}/'
+            '${picked.month.toString().padLeft(2, '0')}/${picked.year}';
+      });
+    }
   }
 
   Future<void> _submit() async {
@@ -140,16 +150,12 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
                   child: AbsorbPointer(
                     child: TextFormField(
                       readOnly: true,
+                      controller: _birthDateCtrl,
                       validator: (_) =>
                           _birthDate == null ? 'Selecione a data' : null,
                       decoration: InputDecoration(
                         labelText: l10n.birthDate,
                         prefixIcon: const Icon(Icons.calendar_today_outlined),
-                        hintText: _birthDate == null
-                            ? 'Selecionar...'
-                            : '${_birthDate!.day.toString().padLeft(2,'0')}/'
-                              '${_birthDate!.month.toString().padLeft(2,'0')}/'
-                              '${_birthDate!.year}',
                       ),
                     ),
                   ),

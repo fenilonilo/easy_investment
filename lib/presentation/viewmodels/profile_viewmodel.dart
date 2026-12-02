@@ -8,6 +8,7 @@ import '../../data/models/asset_model.dart';
 import '../../data/models/user_model.dart';
 import '../../data/repositories/asset_repository_impl.dart';
 import '../../data/repositories/watchlist_repository_impl.dart';
+import 'home_viewmodel.dart';
 
 class ProfileState {
   final bool loading;
@@ -171,6 +172,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
 
       if (toAdd.isNotEmpty) await watchlistRepo.addAssets(toAdd);
       if (toRemove.isNotEmpty) await watchlistRepo.removeAssets(toRemove);
+      if (toAdd.isNotEmpty || toRemove.isNotEmpty) _recarregarHome();
 
       state = state.copyWith(
         saving: false,
@@ -183,6 +185,16 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
     } catch (e) {
       state =
           state.copyWith(saving: false, error: _apiError(e, 'Erro ao salvar.'));
+    }
+  }
+
+  /// A Home fica viva na outra aba e não percebe a watchlist nova sozinha
+  /// (mesmo padrão de chat_viewmodel.dart:_invalidarWatchlist).
+  void _recarregarHome() {
+    try {
+      _ref.read(homeNotifierProvider.notifier).load(refresh: true);
+    } catch (_) {
+      // Home ainda não montada: nada a recarregar.
     }
   }
 
