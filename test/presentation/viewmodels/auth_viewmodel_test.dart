@@ -7,6 +7,10 @@ import 'package:easy_finance/data/datasources/secure_storage_service.dart';
 import 'package:easy_finance/data/datasources/user_storage_service.dart';
 import 'package:easy_finance/data/models/auth_token_model.dart';
 import 'package:easy_finance/domain/repositories/auth_repository.dart';
+import 'package:easy_finance/data/repositories/watchlist_repository_impl.dart';
+import 'package:easy_finance/presentation/viewmodels/home_viewmodel.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../helpers/fake_repositories.dart' show MockWatchlistRepository;
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -154,6 +158,32 @@ void main() {
       final state = container.read(authNotifierProvider);
       expect(state.status, AuthStatus.initial);
       expect(state.error, isNull);
+    });
+
+    test('login descarta Home da sessao anterior (erro 401 / outro usuario)',
+        () async {
+      SharedPreferences.setMockInitialValues({});
+      final watchlist = MockWatchlistRepository();
+      when(() => watchlist.getWatchlist()).thenThrow(Exception('401'));
+      final container = ProviderContainer(overrides: [
+        authRepositoryProvider.overrideWithValue(mockAuthRepo),
+        secureStorageServiceProvider.overrideWithValue(mockStorage),
+        userStorageServiceProvider.overrideWithValue(mockUserStorage),
+        watchlistRepositoryProvider.overrideWithValue(watchlist),
+      ]);
+      addTearDown(container.dispose);
+      container.listen(homeNotifierProvider, (_, __) {});
+      await Future<void>.delayed(Duration.zero);
+      expect(container.read(homeNotifierProvider).error, isNotNull);
+
+      when(() => watchlist.getWatchlist()).thenAnswer((_) async => []);
+      when(() => mockAuthRepo.login(any(), any())).thenAnswer((_) async =>
+          const AuthTokenModel(accessToken: 't', tokenType: 'bearer'));
+      when(() => mockStorage.saveToken(any())).thenAnswer((_) async {});
+      await container.read(authNotifierProvider.notifier).login('a@b.c', 'p');
+      await Future<void>.delayed(Duration.zero);
+
+      expect(container.read(homeNotifierProvider).error, isNull);
     });
   });
 }

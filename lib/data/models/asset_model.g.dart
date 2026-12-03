@@ -11,6 +11,8 @@ _$AssetModelImpl _$$AssetModelImplFromJson(Map<String, dynamic> json) =>
       ticker: json['ticker'] as String,
       name: json['name'] as String,
       iconUrl: json['icon_url'] as String,
+      exchange: json['exchange'] as String?,
+      type: json['type'] as String?,
     );
 
 Map<String, dynamic> _$$AssetModelImplToJson(_$AssetModelImpl instance) =>
@@ -18,4 +20,6 @@ Map<String, dynamic> _$$AssetModelImplToJson(_$AssetModelImpl instance) =>
       'ticker': instance.ticker,
       'name': instance.name,
       'icon_url': instance.iconUrl,
+      'exchange': instance.exchange,
+      'type': instance.type,
     };

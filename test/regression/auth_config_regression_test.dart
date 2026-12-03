@@ -8,11 +8,11 @@ import 'package:easy_finance/data/datasources/auth_interceptor.dart';
 import 'package:easy_finance/data/datasources/dio_client.dart';
 import 'package:easy_finance/data/datasources/secure_storage_service.dart';
 import 'package:easy_finance/data/datasources/user_storage_service.dart';
-import 'package:easy_finance/presentation/views/config/config_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/t1_memory_storage.dart';
 
@@ -63,9 +63,12 @@ void main() {
   });
 
   late Map<String, String> data;
-  setUp(() => data = {'auth_token': 'tok', 'user_data': _userJson});
+  setUp(() {
+    data = {'auth_token': 'tok', 'user_data': _userJson};
+    SharedPreferences.setMockInitialValues({});
+  });
 
-  // App real (router + shell), como no browser: Config dentro do StatefulShellRoute.
+  // App real (router + shell), como no browser: Conta dentro do StatefulShellRoute.
   Future<void> pumpConfig(WidgetTester t) async {
     t.view.physicalSize = const Size(1200, 4000); // tela alta: botao Sair visivel
     addTearDown(t.view.resetPhysicalSize);
@@ -75,13 +78,13 @@ void main() {
     ));
     ProviderScope.containerOf(t.element(find.byType(FinanceProApp)))
         .read(appRouterProvider)
-        .go('/config');
+        .go('/account');
     await t.pumpAndSettle();
   }
 
   Future<void> openDialog(WidgetTester t) async {
     final btn = find.text('Sair da conta');
-    await t.ensureVisible(btn);
+    await t.scrollUntilVisible(btn, 300, scrollable: find.byType(Scrollable).last);
     await t.tap(btn);
     await t.pumpAndSettle();
     expect(find.text('Deseja realmente sair da sua conta?'), findsOneWidget);
@@ -95,7 +98,7 @@ void main() {
     return t.takeException();
   }
 
-  testWidgets('B01: Cancelar fecha so o dialogo; Config segue e token intacto',
+  testWidgets('B01: Cancelar fecha so o dialogo; Conta segue e token intacto',
       (t) async {
     await pumpConfig(t);
     await openDialog(t);
@@ -104,7 +107,7 @@ void main() {
 
     expect(t.takeException(), isNull);
     expect(find.text('Deseja realmente sair da sua conta?'), findsNothing);
-    expect(find.text('Configurações'), findsOneWidget);
+    expect(find.text('Sair da conta'), findsOneWidget);
     expect(find.text('Entrar'), findsNothing);
     expect(data['auth_token'], 'tok');
   });
@@ -120,10 +123,10 @@ void main() {
     expect(find.text('Entrar'), findsWidgets);
   });
 
-  testWidgets('B27: logout via Config limpa tambem user_data', (t) async {
+  testWidgets('B27: logout via Conta limpa tambem user_data', (t) async {
     await pumpConfig(t);
     await openDialog(t);
-    final err = await confirmSair(t);
+    await confirmSair(t);
 
     expect(data.containsKey('auth_token'), isFalse);
     expect(data.containsKey('user_data'), isFalse);
@@ -162,9 +165,9 @@ void main() {
     ));
     final container =
         ProviderScope.containerOf(t.element(find.byType(FinanceProApp)));
-    container.read(appRouterProvider).go('/config');
+    container.read(appRouterProvider).go('/account');
     await t.pumpAndSettle();
-    expect(find.text('Configurações'), findsOneWidget);
+    expect(find.text('Sair da conta'), findsOneWidget);
 
     final dio = container.read(dioClientProvider)
       ..httpClientAdapter = _Adapter(401);
@@ -174,7 +177,7 @@ void main() {
     await t.pumpAndSettle();
 
     expect(data.containsKey('auth_token'), isFalse);
-    expect(find.text('Configurações'), findsNothing);
+    expect(find.widgetWithText(AppBar, 'Conta'), findsNothing);
     expect(find.text('Entrar'), findsWidgets); // LoginView
   });
 }

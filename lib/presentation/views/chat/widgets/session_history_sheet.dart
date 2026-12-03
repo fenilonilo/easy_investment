@@ -85,7 +85,9 @@ class _SessionHistorySheetState extends ConsumerState<SessionHistorySheet> {
                   Text(
                     l10n.previousChats,
                     style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.bold),
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),
@@ -128,12 +130,16 @@ class _SessionHistorySheetState extends ConsumerState<SessionHistorySheet> {
                         ),
                         subtitle: Text(
                           _subtitulo(s, l10n),
-                          style: const TextStyle(
-                              fontSize: 11, color: AppColors.textSecondary),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: context.palette.textMuted,
+                          ),
                         ),
                         trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline_rounded,
-                              size: 20),
+                          icon: const Icon(
+                            Icons.delete_outline_rounded,
+                            size: 20,
+                          ),
                           tooltip: l10n.deleteChat,
                           onPressed: () => _apagar(s),
                         ),
@@ -173,17 +179,19 @@ class _Aviso extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icone, size: 36, color: AppColors.textSecondary),
+            Icon(icone, size: 36, color: context.palette.textMuted),
             const SizedBox(height: 12),
             Text(
               texto,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                  fontSize: 13, color: AppColors.textSecondary),
+              style: TextStyle(fontSize: 13, color: context.palette.textMuted),
             ),
             if (acao != null) ...[
               const SizedBox(height: 12),
-              TextButton(onPressed: acao, child: Text(AppLocalizations.of(context)!.retryAgain)),
+              TextButton(
+                onPressed: acao,
+                child: Text(AppLocalizations.of(context)!.retryAgain),
+              ),
             ],
           ],
         ),

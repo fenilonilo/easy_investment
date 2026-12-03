@@ -1,5 +1,5 @@
 name: easy_finance
-description: Finance Pro — monitoramento de ativos financeiros.
+description: Finance Pro — acompanhamento de ativos financeiros com assistente de IA.
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -41,6 +41,8 @@ dev_dependencies:
   json_serializable: ^6.9.0
   freezed: ^2.5.7
   mocktail: ^1.0.4
+  plugin_platform_interface: any
+  url_launcher_platform_interface: any
 
 flutter:
   uses-material-design: true
@@ -49,3 +51,17 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
+
+  # Manrope (SIL OFL 1.1, assets/fonts/OFL.txt) embutida: sem depender de rede.
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-Regular.ttf
+        - asset: assets/fonts/Manrope-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-ExtraBold.ttf
+          weight: 800

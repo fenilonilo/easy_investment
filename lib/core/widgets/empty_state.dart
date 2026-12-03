@@ -6,6 +6,7 @@ class EmptyState extends StatelessWidget {
   final String subtitle;
   final IconData icon;
   final String? buttonLabel;
+  final IconData? buttonIcon;
   final VoidCallback? onButtonTap;
 
   const EmptyState({
@@ -14,11 +15,13 @@ class EmptyState extends StatelessWidget {
     required this.subtitle,
     this.icon = Icons.inbox_outlined,
     this.buttonLabel,
+    this.buttonIcon,
     this.onButtonTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final theme = Theme.of(context);
     return Center(
       child: Padding(
@@ -26,28 +29,46 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 72, color: AppColors.textSecondary.withOpacity(0.4)),
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: p.brand.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Icon(icon, size: 34, color: p.brand),
+            ),
             const SizedBox(height: 20),
             Text(
               title,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: theme.textTheme.titleLarge,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
-            Text(
-              subtitle,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: AppColors.textSecondary,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 300),
+              child: Text(
+                subtitle,
+                style: TextStyle(
+                  color: p.textMuted,
+                  fontSize: 14,
+                  height: 1.45,
+                ),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
             ),
             if (buttonLabel != null) ...[
               const SizedBox(height: 24),
-              ElevatedButton(
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 22,
+                    vertical: 14,
+                  ),
+                ),
                 onPressed: onButtonTap,
-                child: Text(buttonLabel!),
+                icon: Icon(buttonIcon ?? Icons.add_rounded, size: 20),
+                label: Text(buttonLabel!),
               ),
             ],
           ],

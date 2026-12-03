@@ -9,6 +9,8 @@ class AssetModel with _$AssetModel {
     required String ticker,
     required String name,
     @JsonKey(name: 'icon_url') required String iconUrl,
+    String? exchange,
+    String? type,
   }) = _AssetModel;
 
   factory AssetModel.fromJson(Map<String, dynamic> json) =>

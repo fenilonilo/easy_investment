@@ -8,6 +8,9 @@ import '../../data/models/financials_model.dart';
 abstract class AssetRepository {
   Future<List<AssetModel>> search(String query);
   Future<AssetQuoteModel> getQuote(String ticker);
+
+  /// Cotações em lote; ativos indisponíveis ficam fora da lista.
+  Future<List<AssetQuoteModel>> getQuotes(List<String> tickers);
   Future<List<HistoryPointModel>> getHistory(String ticker, String period);
   Future<List<NewsItemModel>> getNews(String ticker);
   Future<List<DividendModel>> getDividends(String ticker);

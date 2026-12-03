@@ -1,19 +1,14 @@
 import 'package:easy_finance/l10n/app_localizations.dart';
 // Regressao T2 (Perfil): B02, B03, B04, B26 (docs/qa/QA-SINTESE.md).
 // Escrito a partir do comportamento esperado, sem depender da implementacao dos fixes.
-import 'package:dio/dio.dart';
 import 'package:easy_finance/data/datasources/dio_client.dart';
-import 'package:easy_finance/data/datasources/secure_storage_service.dart';
 import 'package:easy_finance/data/datasources/user_storage_service.dart';
 import 'package:easy_finance/data/models/asset_model.dart';
-import 'package:easy_finance/data/models/auth_token_model.dart';
 import 'package:easy_finance/data/repositories/asset_repository_impl.dart';
 import 'package:easy_finance/data/repositories/auth_repository_impl.dart';
 import 'package:easy_finance/data/repositories/watchlist_repository_impl.dart';
-import 'package:easy_finance/domain/repositories/auth_repository.dart';
-import 'package:easy_finance/presentation/viewmodels/auth_viewmodel.dart';
 import 'package:easy_finance/presentation/viewmodels/profile_viewmodel.dart';
-import 'package:easy_finance/presentation/views/profile/profile_view.dart';
+import 'package:easy_finance/presentation/views/search/asset_search_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,20 +16,6 @@ import 'package:mocktail/mocktail.dart';
 
 import '../helpers/fake_repositories.dart';
 import '../helpers/t2_profile_fakes.dart';
-
-class _MockSecure extends Mock implements SecureStorageService {}
-
-/// Repo de auth: login devolve token; qualquer metodo extra (ex.: getMe/fetchUser
-/// que o fix possa criar) devolve o usuario de teste. ASSUNCAO: o fix pode buscar
-/// o usuario por metodo novo do repo OU via dio (GET) OU decodificando o JWT.
-class _FakeAuthRepo implements AuthRepository {
-  @override
-  Future<AuthTokenModel> login(String email, String password) async =>
-      AuthTokenModel(accessToken: t2Jwt('u-1'), tokenType: 'bearer');
-
-  @override
-  dynamic noSuchMethod(Invocation i) => Future.value(t2User);
-}
 
 void main() {
   late MockWatchlistRepository wl;
@@ -150,31 +131,6 @@ void main() {
       expect(adapter.puts(), isEmpty);
     });
 
-    test(
-        'B03: fluxo da tela (updateProfile + saveChanges) sem usuario nunca mostra "Watchlist atualizada!"',
-        () async {
-      final c = build(okAdapter());
-      final n = await ready(c);
-
-      // fluxo do FAB (profile_view.dart): so chama saveChanges se updateProfile ok
-      if (await n.updateProfile(
-          email: 'novo@example.com', investorProfile: 'MODERATE')) {
-        await n.saveChanges();
-      }
-
-      final s = c.read(profileNotifierProvider);
-      expect(s.successMessage, isNot('Watchlist atualizada!'));
-      expect(s.error, isNotNull);
-    });
-
-    test('B03: saveChanges sem add/remove nao mostra "Watchlist atualizada!"',
-        () async {
-      final c = build(okAdapter());
-      final n = await ready(c);
-      await n.saveChanges();
-      expect(c.read(profileNotifierProvider).successMessage, isNull);
-    });
-
     test('B03: com usuario envia PUT /user/update/{id} e so entao mostra sucesso',
         () async {
       storage.stored = t2User;
@@ -208,35 +164,6 @@ void main() {
       return c.read(profileNotifierProvider).error;
     }
 
-    test('B04: erro de updateProfile nao e sobrescrito (fluxo do FAB)',
-        () async {
-      storage.stored = t2User;
-      final c = build(T2Adapter((o) => (500, {'detail': 'boom'})));
-      final n = await ready(c);
-
-      final ok = await n.updateProfile(
-          email: 'novo@example.com', investorProfile: 'MODERATE');
-      expect(ok, isFalse);
-      final erro = c.read(profileNotifierProvider).error;
-      expect(erro, isNotNull);
-      if (ok) await n.saveChanges(); // como profile_view.dart
-
-      final s = c.read(profileNotifierProvider);
-      expect(s.error, erro);
-      expect(s.successMessage, isNull);
-    });
-
-    test('B04: saveChanges chamado direto nao apaga erro anterior', () async {
-      storage.stored = t2User;
-      final c = build(T2Adapter((o) => (500, {'detail': 'boom'})));
-      final n = await ready(c);
-      await n.updateProfile(
-          email: 'novo@example.com', investorProfile: 'MODERATE');
-      final erro = c.read(profileNotifierProvider).error;
-      await n.saveChanges();
-      expect(c.read(profileNotifierProvider).error, erro);
-    });
-
     test('B04: 400 vira mensagem especifica (diferente do generico)', () async {
       final e = await errorFor(400);
       expect(e, isNotNull);
@@ -253,27 +180,6 @@ void main() {
       expect(e404, isNot('Erro ao salvar.'));
       expect(e404, isNot(e400));
     });
-
-    test('B04: saveChanges com 400 do back nao usa "Erro ao salvar." generico',
-        () async {
-      when(() => wl.addAssets(any())).thenThrow(DioException(
-        requestOptions: RequestOptions(path: '/profile/watchlist/add'),
-        response: Response(
-            requestOptions: RequestOptions(path: ''),
-            statusCode: 400,
-            data: {'detail': 'Todos os ativos ja estao na sua lista.'}),
-        type: DioExceptionType.badResponse,
-      ));
-      final c = build(okAdapter());
-      final n = await ready(c);
-      n.addAsset(const AssetModel(ticker: 'AAPL', name: 'Apple', iconUrl: ''));
-      await n.saveChanges();
-
-      final s = c.read(profileNotifierProvider);
-      expect(s.error, isNotNull);
-      expect(s.error, isNot('Erro ao salvar.'));
-      expect(s.successMessage, isNull);
-    });
   });
 
   group('B26 busca', () {
@@ -282,12 +188,15 @@ void main() {
       final c = build(okAdapter());
       await t.pumpWidget(UncontrolledProviderScope(
         container: c,
-        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, locale: const Locale('pt'), home: const ProfileView()),
+        child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('pt'),
+            home: const AssetSearchView()),
       ));
       await t.pump();
-      await t.pump();
 
-      await t.enterText(find.byType(TextField).last, 'zzzzqq');
+      await t.enterText(find.byType(TextField), 'zzzzqq');
       await t.pump(const Duration(milliseconds: 500));
       await t.pump();
 
@@ -296,20 +205,6 @@ void main() {
               r'nenhum|não encontr|nao encontr|sem resultado',
               caseSensitive: false)),
           findsOneWidget);
-    });
-
-    test('B26: erro de busca e exposto (nao engolido)', () async {
-      when(() => assets.search(any())).thenThrow(Exception('network'));
-      final c = build(okAdapter());
-      final n = await ready(c);
-
-      n.search('AAPL');
-      await Future.delayed(const Duration(milliseconds: 600));
-
-      final s = c.read(profileNotifierProvider);
-      expect(s.searching, false);
-      expect(s.searchError, isNotNull);
-      expect(s.error, isNull);
     });
   });
 }

@@ -5,6 +5,7 @@ class ApiEndpoints {
   static String deleteUser(String id) => '/user/delete/$id';
   static const String assets = '/assets';
   static String assetQuote(String ticker) => '/assets/$ticker';
+  static const String assetQuotes = '/assets/quotes';
   static String assetHistory(String ticker) => '/assets/$ticker/history';
   static String assetFinancials(String ticker) => '/assets/$ticker/financials';
   static String assetDividends(String ticker) => '/assets/$ticker/dividends';

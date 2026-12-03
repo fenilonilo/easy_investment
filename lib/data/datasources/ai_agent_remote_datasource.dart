@@ -17,8 +17,10 @@ class AiAgentRemoteDataSource {
   /// Injetável para teste. Deve ser MENOR que o `.timeout` do ChatNotifier
   /// (90 s): se os dois disparassem juntos, o notifier cancelaria a
   /// subscription antes de o erro do async* ser entregue e a exceção vazaria.
-  AiAgentRemoteDataSource(this._dio,
-      {this.semResposta = const Duration(seconds: 85)});
+  AiAgentRemoteDataSource(
+    this._dio, {
+    this.semResposta = const Duration(seconds: 85),
+  });
 
   final Duration semResposta;
 
@@ -57,29 +59,32 @@ class AiAgentRemoteDataSource {
     try {
       response = await _dio
           .post<ResponseBody>(
-        ApiEndpoints.aiChatStream,
-        cancelToken: cancel,
-        data: _chatBody(message, sessionId),
-        options: Options(
-          responseType: ResponseType.stream,
-          headers: {'Accept': 'text/event-stream'},
-          // Duration.zero desliga o timeout do dio: a espera entre eventos é
-          // controlada pelo chamador, com timeout por evento.
-          //
-          // connectTimeout também precisa ir a zero POR CAUSA DA WEB: o adapter
-          // faz `xhr.timeout = connectTimeout + receiveTimeout`, e esse é um
-          // prazo TOTAL do request, que não reseta a cada evento recebido.
-          // Deixar só o connectTimeout do BaseOptions (15 s) matava qualquer
-          // resposta que encadeasse ferramentas por mais que isso, no meio do
-          // stream, com DioExceptionType.receiveTimeout.
-          connectTimeout: Duration.zero,
-          receiveTimeout: Duration.zero,
-        ),
-      )
-          .timeout(semResposta, onTimeout: () {
-        cancel.cancel('timeout');
-        throw TimeoutException('Sem resposta do assistente', semResposta);
-      });
+            ApiEndpoints.aiChatStream,
+            cancelToken: cancel,
+            data: _chatBody(message, sessionId),
+            options: Options(
+              responseType: ResponseType.stream,
+              headers: {'Accept': 'text/event-stream'},
+              // Duration.zero desliga o timeout do dio: a espera entre eventos é
+              // controlada pelo chamador, com timeout por evento.
+              //
+              // connectTimeout também precisa ir a zero POR CAUSA DA WEB: o adapter
+              // faz `xhr.timeout = connectTimeout + receiveTimeout`, e esse é um
+              // prazo TOTAL do request, que não reseta a cada evento recebido.
+              // Deixar só o connectTimeout do BaseOptions (15 s) matava qualquer
+              // resposta que encadeasse ferramentas por mais que isso, no meio do
+              // stream, com DioExceptionType.receiveTimeout.
+              connectTimeout: Duration.zero,
+              receiveTimeout: Duration.zero,
+            ),
+          )
+          .timeout(
+            semResposta,
+            onTimeout: () {
+              cancel.cancel('timeout');
+              throw TimeoutException('Sem resposta do assistente', semResposta);
+            },
+          );
     } on DioException catch (e) {
       throw await _toApiException(e);
     }
@@ -176,10 +181,10 @@ class AiAgentRemoteDataSource {
   // ---------------------------------------------------------------- helpers
 
   Map<String, dynamic> _chatBody(String message, String? sessionId) => {
-        'message': message,
-        // Omitido quando null: a API rejeita session_id nulo explícito.
-        'session_id': ?sessionId,
-      };
+    'message': message,
+    // Omitido quando null: a API rejeita session_id nulo explícito.
+    'session_id': ?sessionId,
+  };
 
   Future<AiApiException> _toApiException(DioException e) async {
     final status = e.response?.statusCode;
@@ -195,9 +200,10 @@ class AiAgentRemoteDataSource {
     final data = response?.data;
     if (data is ResponseBody) {
       try {
-        final bytes = await data.stream
-            .cast<List<int>>()
-            .fold<List<int>>(<int>[], (acc, chunk) => acc..addAll(chunk));
+        final bytes = await data.stream.cast<List<int>>().fold<List<int>>(
+          <int>[],
+          (acc, chunk) => acc..addAll(chunk),
+        );
         if (bytes.isEmpty) return null;
         return jsonDecode(utf8.decode(bytes));
       } catch (_) {
@@ -215,13 +221,13 @@ class AiAgentRemoteDataSource {
   }
 
   String _mensagemDeRede(DioException e) => switch (e.type) {
-        DioExceptionType.connectionTimeout ||
-        DioExceptionType.sendTimeout ||
-        DioExceptionType.receiveTimeout =>
-          'O assistente demorou demais para responder. Tente de novo.',
-        DioExceptionType.cancel => 'Resposta cancelada.',
-        _ => 'Não foi possível falar com o assistente. Verifique sua conexão.',
-      };
+    DioExceptionType.connectionTimeout ||
+    DioExceptionType.sendTimeout ||
+    DioExceptionType.receiveTimeout =>
+      'O assistente demorou demais para responder. Tente de novo.',
+    DioExceptionType.cancel => 'Resposta cancelada.',
+    _ => 'Não foi possível falar com o assistente. Verifique sua conexão.',
+  };
 }
 
 final aiAgentRemoteDataSourceProvider = Provider<AiAgentRemoteDataSource>(

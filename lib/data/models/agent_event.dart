@@ -19,22 +19,22 @@ sealed class AgentEvent {
     }
     return switch (evento) {
       'start' => StartEvent(
-          sessionId: j['session_id'] as String? ?? '',
-          provider: j['provider'] as String? ?? '',
-          model: j['model'] as String? ?? '',
-        ),
+        sessionId: j['session_id'] as String? ?? '',
+        provider: j['provider'] as String? ?? '',
+        model: j['model'] as String? ?? '',
+      ),
       'token' => TokenEvent(j['content'] as String? ?? ''),
       'tool' => ToolEvent(j['name'] as String?),
       'done' => DoneEvent(
-          sessionId: j['session_id'] as String? ?? '',
-          provider: j['provider'] as String? ?? '',
-          model: j['model'] as String? ?? '',
-          content: j['content'] as String? ?? '',
-        ),
+        sessionId: j['session_id'] as String? ?? '',
+        provider: j['provider'] as String? ?? '',
+        model: j['model'] as String? ?? '',
+        content: j['content'] as String? ?? '',
+      ),
       'error' => ErrorEvent(
-          detail: j['detail'] as String? ?? 'Erro desconhecido',
-          sessionId: j['session_id'] as String?,
-        ),
+        detail: j['detail'] as String? ?? 'Erro desconhecido',
+        sessionId: j['session_id'] as String?,
+      ),
       _ => null,
     };
   }

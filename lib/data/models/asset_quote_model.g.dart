@@ -15,6 +15,8 @@ _$AssetQuoteModelImpl _$$AssetQuoteModelImplFromJson(
   priceUsd: (json['price_usd'] as num).toDouble(),
   direction: json['direction'] as String,
   currency: json['currency'] as String? ?? 'USD',
+  changePercent: (json['change_percent'] as num?)?.toDouble(),
+  previousClose: (json['previous_close'] as num?)?.toDouble(),
 );
 
 Map<String, dynamic> _$$AssetQuoteModelImplToJson(
@@ -26,4 +28,6 @@ Map<String, dynamic> _$$AssetQuoteModelImplToJson(
   'price_usd': instance.priceUsd,
   'direction': instance.direction,
   'currency': instance.currency,
+  'change_percent': instance.changePercent,
+  'previous_close': instance.previousClose,
 };

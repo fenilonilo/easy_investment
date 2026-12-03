@@ -8,7 +8,10 @@ class AuthInterceptor extends Interceptor {
   AuthInterceptor(this._storage, {required this.onLogout});
 
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+  void onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     final token = await _storage.readToken();
     if (token != null) {
       options.headers['Authorization'] = 'Bearer $token';

@@ -37,21 +37,18 @@ class _TypingIndicatorState extends State<TypingIndicator>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final p = context.palette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.cardDark : Colors.white,
+        color: p.card,
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(18),
           topRight: Radius.circular(18),
           bottomRight: Radius.circular(18),
           bottomLeft: Radius.circular(4),
         ),
-        border: Border.all(
-          color: isDark ? AppColors.divider : Colors.grey.shade200,
-          width: 0.5,
-        ),
+        border: Border.all(color: p.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -63,8 +60,9 @@ class _TypingIndicatorState extends State<TypingIndicator>
               width: 7,
               height: 7 + _animations[i].value * 5,
               decoration: BoxDecoration(
-                color: AppColors.primary
-                    .withOpacity(0.4 + _animations[i].value * 0.6),
+                color: p.brand.withValues(
+                  alpha: 0.4 + _animations[i].value * 0.6,
+                ),
                 borderRadius: BorderRadius.circular(4),
               ),
             ),

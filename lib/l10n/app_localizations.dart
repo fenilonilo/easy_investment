@@ -233,13 +233,13 @@ abstract class AppLocalizations {
   /// No description provided for @addFirstAsset.
   ///
   /// In en, this message translates to:
-  /// **'Add your first asset'**
+  /// **'Add asset'**
   String get addFirstAsset;
 
   /// No description provided for @noAssetsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Search for assets in the Profile tab and add them to your watchlist.'**
+  /// **'Add stocks, REITs, ETFs or crypto to follow prices, charts and news.'**
   String get noAssetsSubtitle;
 
   /// No description provided for @loading.
@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   /// No description provided for @darkModeOn.
   ///
   /// In en, this message translates to:
-  /// **'On (OLED)'**
+  /// **'On'**
   String get darkModeOn;
 
   /// No description provided for @darkModeOff.
@@ -371,7 +371,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Your token and profile are stored securely on this device'**
+  /// **'Session and profile data are encrypted on this device.'**
   String get privacyDesc;
 
   /// No description provided for @languageName.
@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyWatchlist.
   ///
   /// In en, this message translates to:
-  /// **'Your watchlist is empty'**
+  /// **'Build your watchlist'**
   String get emptyWatchlist;
 
   /// No description provided for @quoteError.
@@ -425,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchAssetsHint.
   ///
   /// In en, this message translates to:
-  /// **'Search assets (e.g. AAPL, BTC)...'**
+  /// **'Name or ticker (e.g. AAPL, TSLA, BTC)'**
   String get searchAssetsHint;
 
   /// No description provided for @noAssetsFound.
@@ -443,7 +443,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginToContinue.
   ///
   /// In en, this message translates to:
-  /// **'Log in to continue'**
+  /// **'Sign in to follow your assets.'**
   String get loginToContinue;
 
   /// No description provided for @noAccount.
@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @createAccount.
   ///
   /// In en, this message translates to:
-  /// **'Create Account'**
+  /// **'Create account'**
   String get createAccount;
 
   /// No description provided for @yourInfo.
@@ -491,13 +491,13 @@ abstract class AppLocalizations {
   /// No description provided for @assetAdvisor.
   ///
   /// In en, this message translates to:
-  /// **'Asset Advisor'**
+  /// **'Assistant'**
   String get assetAdvisor;
 
   /// No description provided for @liveMarketData.
   ///
   /// In en, this message translates to:
-  /// **'Live market data'**
+  /// **'Online · live market data'**
   String get liveMarketData;
 
   /// No description provided for @thinking.
@@ -587,7 +587,7 @@ abstract class AppLocalizations {
   /// No description provided for @splashTagline.
   ///
   /// In en, this message translates to:
-  /// **'Your investments, under control.'**
+  /// **'Markets, news and AI in one place.'**
   String get splashTagline;
 
   /// No description provided for @chartError.
@@ -659,7 +659,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatGreeting.
   ///
   /// In en, this message translates to:
-  /// **'Hi! I\'m your Asset Advisor. I can analyze your watchlist, fetch live quotes, dividends and news, and explain indicators. What would you like to know?'**
+  /// **'Hi! I\'m your investing assistant. I can review your watchlist, fetch live quotes, dividends and news, and explain metrics.'**
   String get chatGreeting;
 
   /// No description provided for @personalInfo.
@@ -673,6 +673,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search and select the assets you want to track.'**
   String get watchlistHint;
+
+  /// No description provided for @market.
+  ///
+  /// In en, this message translates to:
+  /// **'Markets'**
+  String get market;
+
+  /// No description provided for @assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get assistant;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get goodMorning;
+
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get goodAfternoon;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get goodEvening;
+
+  /// No description provided for @watchlistToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Your watchlist today'**
+  String get watchlistToday;
+
+  /// No description provided for @gainersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} up'**
+  String gainersCount(int count);
+
+  /// No description provided for @losersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} down'**
+  String losersCount(int count);
+
+  /// No description provided for @topGainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Best performer'**
+  String get topGainer;
+
+  /// No description provided for @topLoser.
+  ///
+  /// In en, this message translates to:
+  /// **'Worst performer'**
+  String get topLoser;
+
+  /// No description provided for @addAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Add asset'**
+  String get addAsset;
+
+  /// No description provided for @updatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated at {time}'**
+  String updatedAt(String time);
+
+  /// No description provided for @updating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating…'**
+  String get updating;
+
+  /// No description provided for @showingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — showing last saved data'**
+  String get showingSaved;
+
+  /// No description provided for @removedFromWatchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'{ticker} removed from watchlist'**
+  String removedFromWatchlist(String ticker);
+
+  /// No description provided for @addedToWatchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'{ticker} added to watchlist'**
+  String addedToWatchlist(String ticker);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @reorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to reorder · swipe to remove'**
+  String get reorderHint;
+
+  /// No description provided for @newsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'News unavailable right now.'**
+  String get newsUnavailable;
+
+  /// No description provided for @noNews.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent news.'**
+  String get noNews;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add asset'**
+  String get searchTitle;
+
+  /// No description provided for @searchEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or ticker'**
+  String get searchEmptyTitle;
+
+  /// No description provided for @searchEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stocks, REITs, ETFs and crypto worldwide.'**
+  String get searchEmptySubtitle;
+
+  /// No description provided for @popular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get popular;
+
+  /// No description provided for @inWatchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'In watchlist'**
+  String get inWatchlist;
+
+  /// No description provided for @keyStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Key stats'**
+  String get keyStats;
+
+  /// No description provided for @previousClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Prev. close'**
+  String get previousClose;
+
+  /// No description provided for @marketCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Market cap'**
+  String get marketCap;
+
+  /// No description provided for @peRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'P/E'**
+  String get peRatio;
+
+  /// No description provided for @dividendYield.
+  ///
+  /// In en, this message translates to:
+  /// **'Dividend yield'**
+  String get dividendYield;
+
+  /// No description provided for @targetPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Target price'**
+  String get targetPrice;
+
+  /// No description provided for @recommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyst rating'**
+  String get recommendation;
+
+  /// No description provided for @noDividends.
+  ///
+  /// In en, this message translates to:
+  /// **'No dividends on record.'**
+  String get noDividends;
+
+  /// No description provided for @statsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats unavailable.'**
+  String get statsUnavailable;
+
+  /// No description provided for @askAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the assistant'**
+  String get askAi;
+
+  /// No description provided for @askAboutTicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze {ticker} for me: current price, recent trend and relevant news.'**
+  String askAboutTicker(String ticker);
+
+  /// No description provided for @addToWatchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to watchlist'**
+  String get addToWatchlist;
+
+  /// No description provided for @removeFromWatchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from watchlist'**
+  String get removeFromWatchlist;
+
+  /// No description provided for @inPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'in period'**
+  String get inPeriod;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get today;
+
+  /// No description provided for @recStrongBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong buy'**
+  String get recStrongBuy;
+
+  /// No description provided for @recBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get recBuy;
+
+  /// No description provided for @recHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get recHold;
+
+  /// No description provided for @recSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get recSell;
+
+  /// No description provided for @recStrongSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong sell'**
+  String get recStrongSell;
+
+  /// No description provided for @recUnderperform.
+  ///
+  /// In en, this message translates to:
+  /// **'Underperform'**
+  String get recUnderperform;
+
+  /// No description provided for @recOutperform.
+  ///
+  /// In en, this message translates to:
+  /// **'Outperform'**
+  String get recOutperform;
+
+  /// No description provided for @preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferences;
+
+  /// No description provided for @investorProfileDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Used by the assistant to tailor its analysis.'**
+  String get investorProfileDesc;
+
+  /// No description provided for @conservativeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Prioritizes safety and predictability'**
+  String get conservativeDesc;
+
+  /// No description provided for @moderateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances risk and return'**
+  String get moderateDesc;
+
+  /// No description provided for @aggressiveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepts volatility for higher returns'**
+  String get aggressiveDesc;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @editEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Change e-mail'**
+  String get editEmail;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated!'**
+  String get profileSaved;
+
+  /// No description provided for @memberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Born: {date}'**
+  String memberSince(String date);
+
+  /// No description provided for @chatSuggestion1.
+  ///
+  /// In en, this message translates to:
+  /// **'How is my watchlist doing today?'**
+  String get chatSuggestion1;
+
+  /// No description provided for @chatSuggestion2.
+  ///
+  /// In en, this message translates to:
+  /// **'What is P/E and how to read it?'**
+  String get chatSuggestion2;
+
+  /// No description provided for @chatSuggestion3.
+  ///
+  /// In en, this message translates to:
+  /// **'Which of my assets pay dividends?'**
+  String get chatSuggestion3;
+
+  /// No description provided for @chatSuggestion4.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize the latest news'**
+  String get chatSuggestion4;
+
+  /// No description provided for @chatDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Informational only — not investment advice.'**
+  String get chatDisclaimer;
+
+  /// No description provided for @chatEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I help?'**
+  String get chatEmptyTitle;
+
+  /// No description provided for @chatEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your assets, metrics or market news.'**
+  String get chatEmptySubtitle;
+
+  /// No description provided for @dataDelayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotes may be delayed up to 15 min.'**
+  String get dataDelayed;
+
+  /// No description provided for @yourAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Your assets'**
+  String get yourAssets;
+
+  /// No description provided for @priceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Price now'**
+  String get priceNow;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @tapToFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to flip'**
+  String get tapToFlip;
+
+  /// No description provided for @return12m.
+  ///
+  /// In en, this message translates to:
+  /// **'12-month return'**
+  String get return12m;
+
+  /// No description provided for @analystRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyst rating'**
+  String get analystRating;
+
+  /// No description provided for @bornLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Born'**
+  String get bornLabel;
+
+  /// No description provided for @settingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsHint;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @backToCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to card'**
+  String get backToCard;
+
+  /// No description provided for @investorMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Investor'**
+  String get investorMember;
+
+  /// No description provided for @tapForSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see settings'**
+  String get tapForSettings;
+
+  /// No description provided for @positionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String positionOf(int current, int total);
+
+  /// No description provided for @assetsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} asset} other{{count} assets}}'**
+  String assetsCount(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -12,6 +12,8 @@ class AssetQuoteModel with _$AssetQuoteModel {
     @JsonKey(name: 'price_usd') required double priceUsd,
     required String direction,
     @Default('USD') String currency,
+    @JsonKey(name: 'change_percent') double? changePercent,
+    @JsonKey(name: 'previous_close') double? previousClose,
   }) = _AssetQuoteModel;
 
   factory AssetQuoteModel.fromJson(Map<String, dynamic> json) =>

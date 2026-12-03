@@ -22,8 +22,8 @@
   "theme": "Tema",
   "language": "Idioma",
   "darkMode": "Modo Escuro",
-  "addFirstAsset": "Adicionar seu primeiro ativo",
-  "noAssetsSubtitle": "Busque ativos na aba Perfil e adicione-os à sua watchlist.",
+  "addFirstAsset": "Adicionar ativo",
+  "noAssetsSubtitle": "Adicione ações, FIIs, ETFs ou criptomoedas para acompanhar preços, gráficos e notícias.",
   "loading": "Carregando...",
   "retry": "Tentar novamente",
   "error": "Erro",
@@ -40,33 +40,33 @@
   "configTab": "Config",
   "aiChat": "IA Chat",
   "appearance": "Aparência",
-  "darkModeOn": "Ativo (OLED)",
-  "darkModeOff": "Inativo",
+  "darkModeOn": "Ativado",
+  "darkModeOff": "Desativado",
   "about": "Sobre",
   "version": "Versão",
   "privacy": "Privacidade",
-  "privacyDesc": "Seu token e perfil ficam salvos de forma segura neste dispositivo",
+  "privacyDesc": "Sessão e dados de perfil ficam criptografados neste dispositivo.",
   "languageName": "Português (BR)",
   "logoutAccount": "Sair da conta",
   "logoutConfirm": "Deseja realmente sair da sua conta?",
   "cancel": "Cancelar",
-  "emptyWatchlist": "Sua watchlist está vazia",
+  "emptyWatchlist": "Monte sua watchlist",
   "quoteError": "Erro ao carregar cotação",
   "charts": "Gráficos",
   "profileError": "Erro ao carregar perfil.",
-  "searchAssetsHint": "Buscar ativos (ex: AAPL, BTC)...",
+  "searchAssetsHint": "Nome ou ticker (ex.: PETR4, AAPL, BTC)",
   "noAssetsFound": "Nenhum ativo encontrado.",
   "welcomeBack": "Bem-vindo de volta",
-  "loginToContinue": "Faça login para continuar",
+  "loginToContinue": "Entre para acompanhar seus ativos.",
   "noAccount": "Não tem conta? ",
   "signUp": "Cadastre-se",
-  "createAccount": "Criar Conta",
+  "createAccount": "Criar conta",
   "yourInfo": "Suas informações",
   "fullName": "Nome completo",
   "selectBirthDate": "Selecione sua data de nascimento",
   "haveAccount": "Já tem conta? ",
-  "assetAdvisor": "Consultor de Ativos",
-  "liveMarketData": "Dados de mercado ao vivo",
+  "assetAdvisor": "Assistente",
+  "liveMarketData": "Online · dados de mercado ao vivo",
   "thinking": "Pensando…",
   "previousChats": "Conversas anteriores",
   "newChat": "Nova conversa",
@@ -95,7 +95,7 @@
       }
     }
   },
-  "splashTagline": "Seus investimentos, sob controle.",
+  "splashTagline": "Mercado, notícias e IA em um só lugar.",
   "chartError": "Erro ao carregar o gráfico",
   "noData": "Sem dados",
   "dirUp": "Alta",
@@ -114,7 +114,153 @@
   "emailInvalid": "Email inválido",
   "passwordRequired": "Senha obrigatória",
   "passwordMin": "Mínimo 6 caracteres",
-  "chatGreeting": "Olá! Sou seu Consultor de Ativos. Posso analisar sua watchlist, buscar cotações, dividendos e notícias ao vivo, e explicar indicadores. O que deseja saber?",
+  "chatGreeting": "Olá! Sou seu assistente de investimentos. Posso analisar sua watchlist, buscar cotações, dividendos e notícias ao vivo, e explicar indicadores.",
   "personalInfo": "Informações",
-  "watchlistHint": "Busque e selecione os ativos que deseja monitorar."
+  "watchlistHint": "Busque e selecione os ativos que deseja monitorar.",
+  "market": "Mercado",
+  "assistant": "Assistente",
+  "account": "Conta",
+  "goodMorning": "Bom dia",
+  "goodAfternoon": "Boa tarde",
+  "goodEvening": "Boa noite",
+  "watchlistToday": "Sua watchlist hoje",
+  "gainersCount": "{count} em alta",
+  "@gainersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "losersCount": "{count} em queda",
+  "@losersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "topGainer": "Melhor desempenho",
+  "topLoser": "Pior desempenho",
+  "addAsset": "Adicionar ativo",
+  "updatedAt": "Atualizado às {time}",
+  "@updatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "updating": "Atualizando…",
+  "showingSaved": "Sem conexão — exibindo os últimos dados salvos",
+  "removedFromWatchlist": "{ticker} removido da watchlist",
+  "@removedFromWatchlist": {
+    "placeholders": {
+      "ticker": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToWatchlist": "{ticker} adicionado à watchlist",
+  "@addedToWatchlist": {
+    "placeholders": {
+      "ticker": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Desfazer",
+  "reorderHint": "Segure para reordenar · deslize para remover",
+  "newsUnavailable": "Notícias indisponíveis no momento.",
+  "noNews": "Nenhuma notícia recente.",
+  "searchTitle": "Adicionar ativo",
+  "searchEmptyTitle": "Busque por nome ou ticker",
+  "searchEmptySubtitle": "Ações, FIIs, ETFs e criptomoedas do mundo todo.",
+  "popular": "Populares",
+  "inWatchlist": "Na watchlist",
+  "keyStats": "Indicadores",
+  "previousClose": "Fech. anterior",
+  "marketCap": "Valor de mercado",
+  "peRatio": "P/L",
+  "dividendYield": "Dividend yield",
+  "targetPrice": "Preço-alvo",
+  "recommendation": "Recomendação",
+  "noDividends": "Nenhum dividendo registrado.",
+  "statsUnavailable": "Indicadores indisponíveis.",
+  "askAi": "Perguntar ao assistente",
+  "askAboutTicker": "Analise {ticker} para mim: preço atual, tendência recente e notícias relevantes.",
+  "@askAboutTicker": {
+    "placeholders": {
+      "ticker": {
+        "type": "String"
+      }
+    }
+  },
+  "addToWatchlist": "Adicionar à watchlist",
+  "removeFromWatchlist": "Remover da watchlist",
+  "inPeriod": "no período",
+  "today": "hoje",
+  "recStrongBuy": "Compra forte",
+  "recBuy": "Compra",
+  "recHold": "Manter",
+  "recSell": "Venda",
+  "recStrongSell": "Venda forte",
+  "recUnderperform": "Abaixo do mercado",
+  "recOutperform": "Acima do mercado",
+  "preferences": "Preferências",
+  "investorProfileDesc": "Usado pelo assistente para adequar as análises.",
+  "conservativeDesc": "Prioriza segurança e previsibilidade",
+  "moderateDesc": "Equilíbrio entre risco e retorno",
+  "aggressiveDesc": "Aceita volatilidade por mais retorno",
+  "save": "Salvar",
+  "editEmail": "Alterar e-mail",
+  "profileSaved": "Perfil atualizado!",
+  "memberSince": "Nascimento: {date}",
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSuggestion1": "Como está minha watchlist hoje?",
+  "chatSuggestion2": "O que é P/L e como interpretar?",
+  "chatSuggestion3": "Quais ativos da minha lista pagam dividendos?",
+  "chatSuggestion4": "Resuma as notícias mais recentes",
+  "chatDisclaimer": "Conteúdo informativo — não é recomendação de investimento.",
+  "chatEmptyTitle": "Como posso ajudar?",
+  "chatEmptySubtitle": "Pergunte sobre seus ativos, indicadores ou notícias do mercado.",
+  "dataDelayed": "Cotações podem ter atraso de até 15 min.",
+  "yourAssets": "Seus ativos",
+  "priceNow": "Preço agora",
+  "seeAll": "Ver todos",
+  "tapToFlip": "Toque para virar",
+  "return12m": "Retorno 12 m",
+  "analystRating": "Recomendação dos analistas",
+  "bornLabel": "Nascimento",
+  "settingsHint": "Configurações",
+  "themeLight": "Claro",
+  "themeDark": "Escuro",
+  "backToCard": "Voltar ao cartão",
+  "investorMember": "Investidor",
+  "tapForSettings": "Toque para ver as configurações",
+  "positionOf": "{current} de {total}",
+  "@positionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "assetsCount": "{count, plural, one{{count} ativo} other{{count} ativos}}",
+  "@assetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -3,6 +3,7 @@ import '../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/widgets/ui_kit.dart';
 import '../../../data/datasources/secure_storage_service.dart';
 
 class SplashView extends ConsumerStatefulWidget {
@@ -21,7 +22,9 @@ class _SplashViewState extends ConsumerState<SplashView>
   void initState() {
     super.initState();
     _ctrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 800));
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    );
     _opacity = CurvedAnimation(parent: _ctrl, curve: Curves.easeIn);
     _ctrl.forward();
     _checkAuth();
@@ -48,54 +51,34 @@ class _SplashViewState extends ConsumerState<SplashView>
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return Scaffold(
-      backgroundColor: AppColors.bgDark,
       body: Center(
         child: FadeTransition(
           opacity: _opacity,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 96,
-                height: 96,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: const Icon(
-                  Icons.trending_up_rounded,
-                  color: Colors.black,
-                  size: 52,
-                ),
-              ),
-              const SizedBox(height: 20),
-              const Text(
+              const BrandMark(size: 76),
+              const SizedBox(height: 22),
+              Text(
                 'Finance Pro',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: -0.5,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.headlineMedium?.copyWith(fontSize: 30),
               ),
               const SizedBox(height: 8),
               Text(
                 AppLocalizations.of(context)!.splashTagline,
-                style: TextStyle(
-                  color: Colors.white.withOpacity(0.5),
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: p.textMuted, fontSize: 15),
               ),
-              const SizedBox(height: 48),
+              const SizedBox(height: 44),
               SizedBox(
-                width: 24,
-                height: 24,
+                width: 22,
+                height: 22,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation(
-                    AppColors.primary.withOpacity(0.6),
-                  ),
+                  color: p.brand,
                 ),
               ),
             ],

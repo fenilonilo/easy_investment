@@ -16,8 +16,10 @@ class AssetRepositoryImpl implements AssetRepository {
 
   @override
   Future<List<AssetModel>> search(String query) async {
-    final r = await _dio.get(ApiEndpoints.assets,
-        queryParameters: query.isNotEmpty ? {'search': query} : null);
+    final r = await _dio.get(
+      ApiEndpoints.assets,
+      queryParameters: query.isNotEmpty ? {'search': query} : null,
+    );
     return (r.data as List)
         .map((e) => AssetModel.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -30,7 +32,22 @@ class AssetRepositoryImpl implements AssetRepository {
   }
 
   @override
-  Future<List<HistoryPointModel>> getHistory(String ticker, String period) async {
+  Future<List<AssetQuoteModel>> getQuotes(List<String> tickers) async {
+    if (tickers.isEmpty) return [];
+    final r = await _dio.get(
+      ApiEndpoints.assetQuotes,
+      queryParameters: {'tickers': tickers.join(',')},
+    );
+    return (r.data as List)
+        .map((e) => AssetQuoteModel.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  @override
+  Future<List<HistoryPointModel>> getHistory(
+    String ticker,
+    String period,
+  ) async {
     final r = await _dio.get(
       ApiEndpoints.assetHistory(ticker),
       queryParameters: {'period': period},
@@ -63,5 +80,6 @@ class AssetRepositoryImpl implements AssetRepository {
   }
 }
 
-final assetRepositoryProvider = Provider<AssetRepository>((ref) =>
-    AssetRepositoryImpl(ref.read(dioClientProvider)));
+final assetRepositoryProvider = Provider<AssetRepository>(
+  (ref) => AssetRepositoryImpl(ref.read(dioClientProvider)),
+);

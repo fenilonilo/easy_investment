@@ -25,6 +25,8 @@ mixin _$AssetModel {
   String get name => throw _privateConstructorUsedError;
   @JsonKey(name: 'icon_url')
   String get iconUrl => throw _privateConstructorUsedError;
+  String? get exchange => throw _privateConstructorUsedError;
+  String? get type => throw _privateConstructorUsedError;
 
   /// Serializes this AssetModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -47,6 +49,8 @@ abstract class $AssetModelCopyWith<$Res> {
     String ticker,
     String name,
     @JsonKey(name: 'icon_url') String iconUrl,
+    String? exchange,
+    String? type,
   });
 }
 
@@ -68,6 +72,8 @@ class _$AssetModelCopyWithImpl<$Res, $Val extends AssetModel>
     Object? ticker = null,
     Object? name = null,
     Object? iconUrl = null,
+    Object? exchange = freezed,
+    Object? type = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -83,6 +89,14 @@ class _$AssetModelCopyWithImpl<$Res, $Val extends AssetModel>
                 ? _value.iconUrl
                 : iconUrl // ignore: cast_nullable_to_non_nullable
                       as String,
+            exchange: freezed == exchange
+                ? _value.exchange
+                : exchange // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            type: freezed == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -102,6 +116,8 @@ abstract class _$$AssetModelImplCopyWith<$Res>
     String ticker,
     String name,
     @JsonKey(name: 'icon_url') String iconUrl,
+    String? exchange,
+    String? type,
   });
 }
 
@@ -122,6 +138,8 @@ class __$$AssetModelImplCopyWithImpl<$Res>
     Object? ticker = null,
     Object? name = null,
     Object? iconUrl = null,
+    Object? exchange = freezed,
+    Object? type = freezed,
   }) {
     return _then(
       _$AssetModelImpl(
@@ -137,6 +155,14 @@ class __$$AssetModelImplCopyWithImpl<$Res>
             ? _value.iconUrl
             : iconUrl // ignore: cast_nullable_to_non_nullable
                   as String,
+        exchange: freezed == exchange
+            ? _value.exchange
+            : exchange // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        type: freezed == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -149,6 +175,8 @@ class _$AssetModelImpl implements _AssetModel {
     required this.ticker,
     required this.name,
     @JsonKey(name: 'icon_url') required this.iconUrl,
+    this.exchange,
+    this.type,
   });
 
   factory _$AssetModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -161,10 +189,14 @@ class _$AssetModelImpl implements _AssetModel {
   @override
   @JsonKey(name: 'icon_url')
   final String iconUrl;
+  @override
+  final String? exchange;
+  @override
+  final String? type;
 
   @override
   String toString() {
-    return 'AssetModel(ticker: $ticker, name: $name, iconUrl: $iconUrl)';
+    return 'AssetModel(ticker: $ticker, name: $name, iconUrl: $iconUrl, exchange: $exchange, type: $type)';
   }
 
   @override
@@ -174,12 +206,16 @@ class _$AssetModelImpl implements _AssetModel {
             other is _$AssetModelImpl &&
             (identical(other.ticker, ticker) || other.ticker == ticker) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.iconUrl, iconUrl) || other.iconUrl == iconUrl));
+            (identical(other.iconUrl, iconUrl) || other.iconUrl == iconUrl) &&
+            (identical(other.exchange, exchange) ||
+                other.exchange == exchange) &&
+            (identical(other.type, type) || other.type == type));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, ticker, name, iconUrl);
+  int get hashCode =>
+      Object.hash(runtimeType, ticker, name, iconUrl, exchange, type);
 
   /// Create a copy of AssetModel
   /// with the given fields replaced by the non-null parameter values.
@@ -200,6 +236,8 @@ abstract class _AssetModel implements AssetModel {
     required final String ticker,
     required final String name,
     @JsonKey(name: 'icon_url') required final String iconUrl,
+    final String? exchange,
+    final String? type,
   }) = _$AssetModelImpl;
 
   factory _AssetModel.fromJson(Map<String, dynamic> json) =
@@ -212,6 +250,10 @@ abstract class _AssetModel implements AssetModel {
   @override
   @JsonKey(name: 'icon_url')
   String get iconUrl;
+  @override
+  String? get exchange;
+  @override
+  String? get type;
 
   /// Create a copy of AssetModel
   /// with the given fields replaced by the non-null parameter values.

@@ -29,6 +29,10 @@ mixin _$AssetQuoteModel {
   double get priceUsd => throw _privateConstructorUsedError;
   String get direction => throw _privateConstructorUsedError;
   String get currency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'change_percent')
+  double? get changePercent => throw _privateConstructorUsedError;
+  @JsonKey(name: 'previous_close')
+  double? get previousClose => throw _privateConstructorUsedError;
 
   /// Serializes this AssetQuoteModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -54,6 +58,8 @@ abstract class $AssetQuoteModelCopyWith<$Res> {
     @JsonKey(name: 'price_usd') double priceUsd,
     String direction,
     String currency,
+    @JsonKey(name: 'change_percent') double? changePercent,
+    @JsonKey(name: 'previous_close') double? previousClose,
   });
 }
 
@@ -78,6 +84,8 @@ class _$AssetQuoteModelCopyWithImpl<$Res, $Val extends AssetQuoteModel>
     Object? priceUsd = null,
     Object? direction = null,
     Object? currency = null,
+    Object? changePercent = freezed,
+    Object? previousClose = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -105,6 +113,14 @@ class _$AssetQuoteModelCopyWithImpl<$Res, $Val extends AssetQuoteModel>
                 ? _value.currency
                 : currency // ignore: cast_nullable_to_non_nullable
                       as String,
+            changePercent: freezed == changePercent
+                ? _value.changePercent
+                : changePercent // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            previousClose: freezed == previousClose
+                ? _value.previousClose
+                : previousClose // ignore: cast_nullable_to_non_nullable
+                      as double?,
           )
           as $Val,
     );
@@ -127,6 +143,8 @@ abstract class _$$AssetQuoteModelImplCopyWith<$Res>
     @JsonKey(name: 'price_usd') double priceUsd,
     String direction,
     String currency,
+    @JsonKey(name: 'change_percent') double? changePercent,
+    @JsonKey(name: 'previous_close') double? previousClose,
   });
 }
 
@@ -150,6 +168,8 @@ class __$$AssetQuoteModelImplCopyWithImpl<$Res>
     Object? priceUsd = null,
     Object? direction = null,
     Object? currency = null,
+    Object? changePercent = freezed,
+    Object? previousClose = freezed,
   }) {
     return _then(
       _$AssetQuoteModelImpl(
@@ -177,6 +197,14 @@ class __$$AssetQuoteModelImplCopyWithImpl<$Res>
             ? _value.currency
             : currency // ignore: cast_nullable_to_non_nullable
                   as String,
+        changePercent: freezed == changePercent
+            ? _value.changePercent
+            : changePercent // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        previousClose: freezed == previousClose
+            ? _value.previousClose
+            : previousClose // ignore: cast_nullable_to_non_nullable
+                  as double?,
       ),
     );
   }
@@ -192,6 +220,8 @@ class _$AssetQuoteModelImpl implements _AssetQuoteModel {
     @JsonKey(name: 'price_usd') required this.priceUsd,
     required this.direction,
     this.currency = 'USD',
+    @JsonKey(name: 'change_percent') this.changePercent,
+    @JsonKey(name: 'previous_close') this.previousClose,
   });
 
   factory _$AssetQuoteModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -212,10 +242,16 @@ class _$AssetQuoteModelImpl implements _AssetQuoteModel {
   @override
   @JsonKey()
   final String currency;
+  @override
+  @JsonKey(name: 'change_percent')
+  final double? changePercent;
+  @override
+  @JsonKey(name: 'previous_close')
+  final double? previousClose;
 
   @override
   String toString() {
-    return 'AssetQuoteModel(ticker: $ticker, name: $name, iconUrl: $iconUrl, priceUsd: $priceUsd, direction: $direction, currency: $currency)';
+    return 'AssetQuoteModel(ticker: $ticker, name: $name, iconUrl: $iconUrl, priceUsd: $priceUsd, direction: $direction, currency: $currency, changePercent: $changePercent, previousClose: $previousClose)';
   }
 
   @override
@@ -231,7 +267,11 @@ class _$AssetQuoteModelImpl implements _AssetQuoteModel {
             (identical(other.direction, direction) ||
                 other.direction == direction) &&
             (identical(other.currency, currency) ||
-                other.currency == currency));
+                other.currency == currency) &&
+            (identical(other.changePercent, changePercent) ||
+                other.changePercent == changePercent) &&
+            (identical(other.previousClose, previousClose) ||
+                other.previousClose == previousClose));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -244,6 +284,8 @@ class _$AssetQuoteModelImpl implements _AssetQuoteModel {
     priceUsd,
     direction,
     currency,
+    changePercent,
+    previousClose,
   );
 
   /// Create a copy of AssetQuoteModel
@@ -271,6 +313,8 @@ abstract class _AssetQuoteModel implements AssetQuoteModel {
     @JsonKey(name: 'price_usd') required final double priceUsd,
     required final String direction,
     final String currency,
+    @JsonKey(name: 'change_percent') final double? changePercent,
+    @JsonKey(name: 'previous_close') final double? previousClose,
   }) = _$AssetQuoteModelImpl;
 
   factory _AssetQuoteModel.fromJson(Map<String, dynamic> json) =
@@ -290,6 +334,12 @@ abstract class _AssetQuoteModel implements AssetQuoteModel {
   String get direction;
   @override
   String get currency;
+  @override
+  @JsonKey(name: 'change_percent')
+  double? get changePercent;
+  @override
+  @JsonKey(name: 'previous_close')
+  double? get previousClose;
 
   /// Create a copy of AssetQuoteModel
   /// with the given fields replaced by the non-null parameter values.

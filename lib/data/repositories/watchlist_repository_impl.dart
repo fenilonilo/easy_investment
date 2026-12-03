@@ -22,7 +22,9 @@ class WatchlistRepositoryImpl implements WatchlistRepository {
     await _dio.post(
       ApiEndpoints.watchlistAdd,
       data: assets
-          .map((a) => {'ticker': a.ticker, 'name': a.name, 'icon_url': a.iconUrl})
+          .map(
+            (a) => {'ticker': a.ticker, 'name': a.name, 'icon_url': a.iconUrl},
+          )
           .toList(),
     );
   }
@@ -36,5 +38,6 @@ class WatchlistRepositoryImpl implements WatchlistRepository {
   }
 }
 
-final watchlistRepositoryProvider = Provider<WatchlistRepository>((ref) =>
-    WatchlistRepositoryImpl(ref.read(dioClientProvider)));
+final watchlistRepositoryProvider = Provider<WatchlistRepository>(
+  (ref) => WatchlistRepositoryImpl(ref.read(dioClientProvider)),
+);

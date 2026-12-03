@@ -14,7 +14,7 @@ class LocaleNotifier extends StateNotifier<Locale> {
   final SharedPreferences? _prefs;
 
   LocaleNotifier(this._prefs)
-      : super(Locale(_prefs?.getString(_localeKey) ?? 'pt'));
+    : super(Locale(_prefs?.getString(_localeKey) ?? 'pt'));
 
   void setLocale(Locale locale) {
     state = locale;

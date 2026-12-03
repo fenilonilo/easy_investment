@@ -17,11 +17,9 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
   final SharedPreferences? _prefs;
 
   ThemeNotifier(this._prefs)
-      : super(
-          (_prefs?.getBool(_themeKey) ?? true)
-              ? ThemeMode.dark
-              : ThemeMode.light,
-        );
+    : super(
+        (_prefs?.getBool(_themeKey) ?? true) ? ThemeMode.dark : ThemeMode.light,
+      );
 
   void toggle() {
     final isDark = state == ThemeMode.dark;

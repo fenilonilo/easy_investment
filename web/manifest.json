@@ -1,11 +1,11 @@
 {
-    "name": "easy_finance",
-    "short_name": "easy_finance",
+    "name": "Finance Pro",
+    "short_name": "Finance Pro",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0A0D12",
+    "theme_color": "#0A0D12",
+    "description": "Acompanhe ativos com gráficos, notícias e assistente de IA.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

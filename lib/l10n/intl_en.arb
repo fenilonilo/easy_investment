@@ -22,8 +22,8 @@
   "theme": "Theme",
   "language": "Language",
   "darkMode": "Dark Mode",
-  "addFirstAsset": "Add your first asset",
-  "noAssetsSubtitle": "Search for assets in the Profile tab and add them to your watchlist.",
+  "addFirstAsset": "Add asset",
+  "noAssetsSubtitle": "Add stocks, REITs, ETFs or crypto to follow prices, charts and news.",
   "loading": "Loading...",
   "retry": "Retry",
   "error": "Error",
@@ -40,33 +40,33 @@
   "configTab": "Settings",
   "aiChat": "AI Chat",
   "appearance": "Appearance",
-  "darkModeOn": "On (OLED)",
+  "darkModeOn": "On",
   "darkModeOff": "Off",
   "about": "About",
   "version": "Version",
   "privacy": "Privacy",
-  "privacyDesc": "Your token and profile are stored securely on this device",
+  "privacyDesc": "Session and profile data are encrypted on this device.",
   "languageName": "English (US)",
   "logoutAccount": "Log out of account",
   "logoutConfirm": "Do you really want to log out?",
   "cancel": "Cancel",
-  "emptyWatchlist": "Your watchlist is empty",
+  "emptyWatchlist": "Build your watchlist",
   "quoteError": "Failed to load quote",
   "charts": "Charts",
   "profileError": "Failed to load profile.",
-  "searchAssetsHint": "Search assets (e.g. AAPL, BTC)...",
+  "searchAssetsHint": "Name or ticker (e.g. AAPL, TSLA, BTC)",
   "noAssetsFound": "No assets found.",
   "welcomeBack": "Welcome back",
-  "loginToContinue": "Log in to continue",
+  "loginToContinue": "Sign in to follow your assets.",
   "noAccount": "Don't have an account? ",
   "signUp": "Sign up",
-  "createAccount": "Create Account",
+  "createAccount": "Create account",
   "yourInfo": "Your information",
   "fullName": "Full name",
   "selectBirthDate": "Select your birth date",
   "haveAccount": "Already have an account? ",
-  "assetAdvisor": "Asset Advisor",
-  "liveMarketData": "Live market data",
+  "assetAdvisor": "Assistant",
+  "liveMarketData": "Online · live market data",
   "thinking": "Thinking…",
   "previousChats": "Previous chats",
   "newChat": "New chat",
@@ -95,7 +95,7 @@
       }
     }
   },
-  "splashTagline": "Your investments, under control.",
+  "splashTagline": "Markets, news and AI in one place.",
   "chartError": "Failed to load chart",
   "noData": "No data",
   "dirUp": "Up",
@@ -114,7 +114,153 @@
   "emailInvalid": "Invalid email",
   "passwordRequired": "Password is required",
   "passwordMin": "Minimum 6 characters",
-  "chatGreeting": "Hi! I'm your Asset Advisor. I can analyze your watchlist, fetch live quotes, dividends and news, and explain indicators. What would you like to know?",
+  "chatGreeting": "Hi! I'm your investing assistant. I can review your watchlist, fetch live quotes, dividends and news, and explain metrics.",
   "personalInfo": "Information",
-  "watchlistHint": "Search and select the assets you want to track."
+  "watchlistHint": "Search and select the assets you want to track.",
+  "market": "Markets",
+  "assistant": "Assistant",
+  "account": "Account",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "watchlistToday": "Your watchlist today",
+  "gainersCount": "{count} up",
+  "@gainersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "losersCount": "{count} down",
+  "@losersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "topGainer": "Best performer",
+  "topLoser": "Worst performer",
+  "addAsset": "Add asset",
+  "updatedAt": "Updated at {time}",
+  "@updatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "updating": "Updating…",
+  "showingSaved": "Offline — showing last saved data",
+  "removedFromWatchlist": "{ticker} removed from watchlist",
+  "@removedFromWatchlist": {
+    "placeholders": {
+      "ticker": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToWatchlist": "{ticker} added to watchlist",
+  "@addedToWatchlist": {
+    "placeholders": {
+      "ticker": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "reorderHint": "Hold to reorder · swipe to remove",
+  "newsUnavailable": "News unavailable right now.",
+  "noNews": "No recent news.",
+  "searchTitle": "Add asset",
+  "searchEmptyTitle": "Search by name or ticker",
+  "searchEmptySubtitle": "Stocks, REITs, ETFs and crypto worldwide.",
+  "popular": "Popular",
+  "inWatchlist": "In watchlist",
+  "keyStats": "Key stats",
+  "previousClose": "Prev. close",
+  "marketCap": "Market cap",
+  "peRatio": "P/E",
+  "dividendYield": "Dividend yield",
+  "targetPrice": "Target price",
+  "recommendation": "Analyst rating",
+  "noDividends": "No dividends on record.",
+  "statsUnavailable": "Stats unavailable.",
+  "askAi": "Ask the assistant",
+  "askAboutTicker": "Analyze {ticker} for me: current price, recent trend and relevant news.",
+  "@askAboutTicker": {
+    "placeholders": {
+      "ticker": {
+        "type": "String"
+      }
+    }
+  },
+  "addToWatchlist": "Add to watchlist",
+  "removeFromWatchlist": "Remove from watchlist",
+  "inPeriod": "in period",
+  "today": "today",
+  "recStrongBuy": "Strong buy",
+  "recBuy": "Buy",
+  "recHold": "Hold",
+  "recSell": "Sell",
+  "recStrongSell": "Strong sell",
+  "recUnderperform": "Underperform",
+  "recOutperform": "Outperform",
+  "preferences": "Preferences",
+  "investorProfileDesc": "Used by the assistant to tailor its analysis.",
+  "conservativeDesc": "Prioritizes safety and predictability",
+  "moderateDesc": "Balances risk and return",
+  "aggressiveDesc": "Accepts volatility for higher returns",
+  "save": "Save",
+  "editEmail": "Change e-mail",
+  "profileSaved": "Profile updated!",
+  "memberSince": "Born: {date}",
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSuggestion1": "How is my watchlist doing today?",
+  "chatSuggestion2": "What is P/E and how to read it?",
+  "chatSuggestion3": "Which of my assets pay dividends?",
+  "chatSuggestion4": "Summarize the latest news",
+  "chatDisclaimer": "Informational only — not investment advice.",
+  "chatEmptyTitle": "How can I help?",
+  "chatEmptySubtitle": "Ask about your assets, metrics or market news.",
+  "dataDelayed": "Quotes may be delayed up to 15 min.",
+  "yourAssets": "Your assets",
+  "priceNow": "Price now",
+  "seeAll": "See all",
+  "tapToFlip": "Tap to flip",
+  "return12m": "12-month return",
+  "analystRating": "Analyst rating",
+  "bornLabel": "Born",
+  "settingsHint": "Settings",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "backToCard": "Back to card",
+  "investorMember": "Investor",
+  "tapForSettings": "Tap to see settings",
+  "positionOf": "{current} of {total}",
+  "@positionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "assetsCount": "{count, plural, one{{count} asset} other{{count} assets}}",
+  "@assetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

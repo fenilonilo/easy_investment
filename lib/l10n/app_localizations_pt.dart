@@ -75,11 +75,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get darkMode => 'Modo Escuro';
 
   @override
-  String get addFirstAsset => 'Adicionar seu primeiro ativo';
+  String get addFirstAsset => 'Adicionar ativo';
 
   @override
   String get noAssetsSubtitle =>
-      'Busque ativos na aba Perfil e adicione-os à sua watchlist.';
+      'Adicione ações, FIIs, ETFs ou criptomoedas para acompanhar preços, gráficos e notícias.';
 
   @override
   String get loading => 'Carregando...';
@@ -130,10 +130,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appearance => 'Aparência';
 
   @override
-  String get darkModeOn => 'Ativo (OLED)';
+  String get darkModeOn => 'Ativado';
 
   @override
-  String get darkModeOff => 'Inativo';
+  String get darkModeOff => 'Desativado';
 
   @override
   String get about => 'Sobre';
@@ -146,7 +146,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacyDesc =>
-      'Seu token e perfil ficam salvos de forma segura neste dispositivo';
+      'Sessão e dados de perfil ficam criptografados neste dispositivo.';
 
   @override
   String get languageName => 'Português (BR)';
@@ -161,7 +161,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
-  String get emptyWatchlist => 'Sua watchlist está vazia';
+  String get emptyWatchlist => 'Monte sua watchlist';
 
   @override
   String get quoteError => 'Erro ao carregar cotação';
@@ -173,7 +173,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileError => 'Erro ao carregar perfil.';
 
   @override
-  String get searchAssetsHint => 'Buscar ativos (ex: AAPL, BTC)...';
+  String get searchAssetsHint => 'Nome ou ticker (ex.: PETR4, AAPL, BTC)';
 
   @override
   String get noAssetsFound => 'Nenhum ativo encontrado.';
@@ -182,7 +182,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get welcomeBack => 'Bem-vindo de volta';
 
   @override
-  String get loginToContinue => 'Faça login para continuar';
+  String get loginToContinue => 'Entre para acompanhar seus ativos.';
 
   @override
   String get noAccount => 'Não tem conta? ';
@@ -191,7 +191,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get signUp => 'Cadastre-se';
 
   @override
-  String get createAccount => 'Criar Conta';
+  String get createAccount => 'Criar conta';
 
   @override
   String get yourInfo => 'Suas informações';
@@ -206,10 +206,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get haveAccount => 'Já tem conta? ';
 
   @override
-  String get assetAdvisor => 'Consultor de Ativos';
+  String get assetAdvisor => 'Assistente';
 
   @override
-  String get liveMarketData => 'Dados de mercado ao vivo';
+  String get liveMarketData => 'Online · dados de mercado ao vivo';
 
   @override
   String get thinking => 'Pensando…';
@@ -265,7 +265,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get splashTagline => 'Seus investimentos, sob controle.';
+  String get splashTagline => 'Mercado, notícias e IA em um só lugar.';
 
   @override
   String get chartError => 'Erro ao carregar o gráfico';
@@ -304,7 +304,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get chatGreeting =>
-      'Olá! Sou seu Consultor de Ativos. Posso analisar sua watchlist, buscar cotações, dividendos e notícias ao vivo, e explicar indicadores. O que deseja saber?';
+      'Olá! Sou seu assistente de investimentos. Posso analisar sua watchlist, buscar cotações, dividendos e notícias ao vivo, e explicar indicadores.';
 
   @override
   String get personalInfo => 'Informações';
@@ -312,4 +312,272 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get watchlistHint =>
       'Busque e selecione os ativos que deseja monitorar.';
+
+  @override
+  String get market => 'Mercado';
+
+  @override
+  String get assistant => 'Assistente';
+
+  @override
+  String get account => 'Conta';
+
+  @override
+  String get goodMorning => 'Bom dia';
+
+  @override
+  String get goodAfternoon => 'Boa tarde';
+
+  @override
+  String get goodEvening => 'Boa noite';
+
+  @override
+  String get watchlistToday => 'Sua watchlist hoje';
+
+  @override
+  String gainersCount(int count) {
+    return '$count em alta';
+  }
+
+  @override
+  String losersCount(int count) {
+    return '$count em queda';
+  }
+
+  @override
+  String get topGainer => 'Melhor desempenho';
+
+  @override
+  String get topLoser => 'Pior desempenho';
+
+  @override
+  String get addAsset => 'Adicionar ativo';
+
+  @override
+  String updatedAt(String time) {
+    return 'Atualizado às $time';
+  }
+
+  @override
+  String get updating => 'Atualizando…';
+
+  @override
+  String get showingSaved => 'Sem conexão — exibindo os últimos dados salvos';
+
+  @override
+  String removedFromWatchlist(String ticker) {
+    return '$ticker removido da watchlist';
+  }
+
+  @override
+  String addedToWatchlist(String ticker) {
+    return '$ticker adicionado à watchlist';
+  }
+
+  @override
+  String get undo => 'Desfazer';
+
+  @override
+  String get reorderHint => 'Segure para reordenar · deslize para remover';
+
+  @override
+  String get newsUnavailable => 'Notícias indisponíveis no momento.';
+
+  @override
+  String get noNews => 'Nenhuma notícia recente.';
+
+  @override
+  String get searchTitle => 'Adicionar ativo';
+
+  @override
+  String get searchEmptyTitle => 'Busque por nome ou ticker';
+
+  @override
+  String get searchEmptySubtitle =>
+      'Ações, FIIs, ETFs e criptomoedas do mundo todo.';
+
+  @override
+  String get popular => 'Populares';
+
+  @override
+  String get inWatchlist => 'Na watchlist';
+
+  @override
+  String get keyStats => 'Indicadores';
+
+  @override
+  String get previousClose => 'Fech. anterior';
+
+  @override
+  String get marketCap => 'Valor de mercado';
+
+  @override
+  String get peRatio => 'P/L';
+
+  @override
+  String get dividendYield => 'Dividend yield';
+
+  @override
+  String get targetPrice => 'Preço-alvo';
+
+  @override
+  String get recommendation => 'Recomendação';
+
+  @override
+  String get noDividends => 'Nenhum dividendo registrado.';
+
+  @override
+  String get statsUnavailable => 'Indicadores indisponíveis.';
+
+  @override
+  String get askAi => 'Perguntar ao assistente';
+
+  @override
+  String askAboutTicker(String ticker) {
+    return 'Analise $ticker para mim: preço atual, tendência recente e notícias relevantes.';
+  }
+
+  @override
+  String get addToWatchlist => 'Adicionar à watchlist';
+
+  @override
+  String get removeFromWatchlist => 'Remover da watchlist';
+
+  @override
+  String get inPeriod => 'no período';
+
+  @override
+  String get today => 'hoje';
+
+  @override
+  String get recStrongBuy => 'Compra forte';
+
+  @override
+  String get recBuy => 'Compra';
+
+  @override
+  String get recHold => 'Manter';
+
+  @override
+  String get recSell => 'Venda';
+
+  @override
+  String get recStrongSell => 'Venda forte';
+
+  @override
+  String get recUnderperform => 'Abaixo do mercado';
+
+  @override
+  String get recOutperform => 'Acima do mercado';
+
+  @override
+  String get preferences => 'Preferências';
+
+  @override
+  String get investorProfileDesc =>
+      'Usado pelo assistente para adequar as análises.';
+
+  @override
+  String get conservativeDesc => 'Prioriza segurança e previsibilidade';
+
+  @override
+  String get moderateDesc => 'Equilíbrio entre risco e retorno';
+
+  @override
+  String get aggressiveDesc => 'Aceita volatilidade por mais retorno';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get editEmail => 'Alterar e-mail';
+
+  @override
+  String get profileSaved => 'Perfil atualizado!';
+
+  @override
+  String memberSince(String date) {
+    return 'Nascimento: $date';
+  }
+
+  @override
+  String get chatSuggestion1 => 'Como está minha watchlist hoje?';
+
+  @override
+  String get chatSuggestion2 => 'O que é P/L e como interpretar?';
+
+  @override
+  String get chatSuggestion3 => 'Quais ativos da minha lista pagam dividendos?';
+
+  @override
+  String get chatSuggestion4 => 'Resuma as notícias mais recentes';
+
+  @override
+  String get chatDisclaimer =>
+      'Conteúdo informativo — não é recomendação de investimento.';
+
+  @override
+  String get chatEmptyTitle => 'Como posso ajudar?';
+
+  @override
+  String get chatEmptySubtitle =>
+      'Pergunte sobre seus ativos, indicadores ou notícias do mercado.';
+
+  @override
+  String get dataDelayed => 'Cotações podem ter atraso de até 15 min.';
+
+  @override
+  String get yourAssets => 'Seus ativos';
+
+  @override
+  String get priceNow => 'Preço agora';
+
+  @override
+  String get seeAll => 'Ver todos';
+
+  @override
+  String get tapToFlip => 'Toque para virar';
+
+  @override
+  String get return12m => 'Retorno 12 m';
+
+  @override
+  String get analystRating => 'Recomendação dos analistas';
+
+  @override
+  String get bornLabel => 'Nascimento';
+
+  @override
+  String get settingsHint => 'Configurações';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Escuro';
+
+  @override
+  String get backToCard => 'Voltar ao cartão';
+
+  @override
+  String get investorMember => 'Investidor';
+
+  @override
+  String get tapForSettings => 'Toque para ver as configurações';
+
+  @override
+  String positionOf(int current, int total) {
+    return '$current de $total';
+  }
+
+  @override
+  String assetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ativos',
+      one: '$count ativo',
+    );
+    return '$_temp0';
+  }
 }

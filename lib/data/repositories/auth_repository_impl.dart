@@ -16,10 +16,9 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<AuthTokenModel> login(String email, String password) async {
     final response = await _dio.post(
       ApiEndpoints.login,
-      data: 'username=${Uri.encodeComponent(email)}&password=${Uri.encodeComponent(password)}&grant_type=password',
-      options: Options(
-        contentType: 'application/x-www-form-urlencoded',
-      ),
+      data:
+          'username=${Uri.encodeComponent(email)}&password=${Uri.encodeComponent(password)}&grant_type=password',
+      options: Options(contentType: 'application/x-www-form-urlencoded'),
     );
     final data = response.data as Map<String, dynamic>;
     await _persistUser(data['user'], email);
@@ -73,5 +72,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepositoryImpl(
-      ref.read(dioClientProvider), ref.read(userStorageServiceProvider));
+    ref.read(dioClientProvider),
+    ref.read(userStorageServiceProvider),
+  );
 });

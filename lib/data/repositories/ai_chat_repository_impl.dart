@@ -14,15 +14,13 @@ class AiChatRepositoryImpl implements ChatRepository {
   Stream<AgentEvent> streamMessage({
     required String message,
     String? sessionId,
-  }) =>
-      _remote.chatStream(message: message, sessionId: sessionId);
+  }) => _remote.chatStream(message: message, sessionId: sessionId);
 
   @override
   Future<AiChatResponse> sendMessage({
     required String message,
     String? sessionId,
-  }) =>
-      _remote.chat(message: message, sessionId: sessionId);
+  }) => _remote.chat(message: message, sessionId: sessionId);
 
   @override
   Future<List<AiSessionInfo>> listSessions({int limit = 50}) =>

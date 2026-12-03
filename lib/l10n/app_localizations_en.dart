@@ -75,11 +75,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get darkMode => 'Dark Mode';
 
   @override
-  String get addFirstAsset => 'Add your first asset';
+  String get addFirstAsset => 'Add asset';
 
   @override
   String get noAssetsSubtitle =>
-      'Search for assets in the Profile tab and add them to your watchlist.';
+      'Add stocks, REITs, ETFs or crypto to follow prices, charts and news.';
 
   @override
   String get loading => 'Loading...';
@@ -130,7 +130,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearance => 'Appearance';
 
   @override
-  String get darkModeOn => 'On (OLED)';
+  String get darkModeOn => 'On';
 
   @override
   String get darkModeOff => 'Off';
@@ -146,7 +146,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyDesc =>
-      'Your token and profile are stored securely on this device';
+      'Session and profile data are encrypted on this device.';
 
   @override
   String get languageName => 'English (US)';
@@ -161,7 +161,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
-  String get emptyWatchlist => 'Your watchlist is empty';
+  String get emptyWatchlist => 'Build your watchlist';
 
   @override
   String get quoteError => 'Failed to load quote';
@@ -173,7 +173,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileError => 'Failed to load profile.';
 
   @override
-  String get searchAssetsHint => 'Search assets (e.g. AAPL, BTC)...';
+  String get searchAssetsHint => 'Name or ticker (e.g. AAPL, TSLA, BTC)';
 
   @override
   String get noAssetsFound => 'No assets found.';
@@ -182,7 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBack => 'Welcome back';
 
   @override
-  String get loginToContinue => 'Log in to continue';
+  String get loginToContinue => 'Sign in to follow your assets.';
 
   @override
   String get noAccount => 'Don\'t have an account? ';
@@ -191,7 +191,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signUp => 'Sign up';
 
   @override
-  String get createAccount => 'Create Account';
+  String get createAccount => 'Create account';
 
   @override
   String get yourInfo => 'Your information';
@@ -206,10 +206,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get haveAccount => 'Already have an account? ';
 
   @override
-  String get assetAdvisor => 'Asset Advisor';
+  String get assetAdvisor => 'Assistant';
 
   @override
-  String get liveMarketData => 'Live market data';
+  String get liveMarketData => 'Online · live market data';
 
   @override
   String get thinking => 'Thinking…';
@@ -265,7 +265,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get splashTagline => 'Your investments, under control.';
+  String get splashTagline => 'Markets, news and AI in one place.';
 
   @override
   String get chartError => 'Failed to load chart';
@@ -304,11 +304,277 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatGreeting =>
-      'Hi! I\'m your Asset Advisor. I can analyze your watchlist, fetch live quotes, dividends and news, and explain indicators. What would you like to know?';
+      'Hi! I\'m your investing assistant. I can review your watchlist, fetch live quotes, dividends and news, and explain metrics.';
 
   @override
   String get personalInfo => 'Information';
 
   @override
   String get watchlistHint => 'Search and select the assets you want to track.';
+
+  @override
+  String get market => 'Markets';
+
+  @override
+  String get assistant => 'Assistant';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get goodMorning => 'Good morning';
+
+  @override
+  String get goodAfternoon => 'Good afternoon';
+
+  @override
+  String get goodEvening => 'Good evening';
+
+  @override
+  String get watchlistToday => 'Your watchlist today';
+
+  @override
+  String gainersCount(int count) {
+    return '$count up';
+  }
+
+  @override
+  String losersCount(int count) {
+    return '$count down';
+  }
+
+  @override
+  String get topGainer => 'Best performer';
+
+  @override
+  String get topLoser => 'Worst performer';
+
+  @override
+  String get addAsset => 'Add asset';
+
+  @override
+  String updatedAt(String time) {
+    return 'Updated at $time';
+  }
+
+  @override
+  String get updating => 'Updating…';
+
+  @override
+  String get showingSaved => 'Offline — showing last saved data';
+
+  @override
+  String removedFromWatchlist(String ticker) {
+    return '$ticker removed from watchlist';
+  }
+
+  @override
+  String addedToWatchlist(String ticker) {
+    return '$ticker added to watchlist';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get reorderHint => 'Hold to reorder · swipe to remove';
+
+  @override
+  String get newsUnavailable => 'News unavailable right now.';
+
+  @override
+  String get noNews => 'No recent news.';
+
+  @override
+  String get searchTitle => 'Add asset';
+
+  @override
+  String get searchEmptyTitle => 'Search by name or ticker';
+
+  @override
+  String get searchEmptySubtitle => 'Stocks, REITs, ETFs and crypto worldwide.';
+
+  @override
+  String get popular => 'Popular';
+
+  @override
+  String get inWatchlist => 'In watchlist';
+
+  @override
+  String get keyStats => 'Key stats';
+
+  @override
+  String get previousClose => 'Prev. close';
+
+  @override
+  String get marketCap => 'Market cap';
+
+  @override
+  String get peRatio => 'P/E';
+
+  @override
+  String get dividendYield => 'Dividend yield';
+
+  @override
+  String get targetPrice => 'Target price';
+
+  @override
+  String get recommendation => 'Analyst rating';
+
+  @override
+  String get noDividends => 'No dividends on record.';
+
+  @override
+  String get statsUnavailable => 'Stats unavailable.';
+
+  @override
+  String get askAi => 'Ask the assistant';
+
+  @override
+  String askAboutTicker(String ticker) {
+    return 'Analyze $ticker for me: current price, recent trend and relevant news.';
+  }
+
+  @override
+  String get addToWatchlist => 'Add to watchlist';
+
+  @override
+  String get removeFromWatchlist => 'Remove from watchlist';
+
+  @override
+  String get inPeriod => 'in period';
+
+  @override
+  String get today => 'today';
+
+  @override
+  String get recStrongBuy => 'Strong buy';
+
+  @override
+  String get recBuy => 'Buy';
+
+  @override
+  String get recHold => 'Hold';
+
+  @override
+  String get recSell => 'Sell';
+
+  @override
+  String get recStrongSell => 'Strong sell';
+
+  @override
+  String get recUnderperform => 'Underperform';
+
+  @override
+  String get recOutperform => 'Outperform';
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get investorProfileDesc =>
+      'Used by the assistant to tailor its analysis.';
+
+  @override
+  String get conservativeDesc => 'Prioritizes safety and predictability';
+
+  @override
+  String get moderateDesc => 'Balances risk and return';
+
+  @override
+  String get aggressiveDesc => 'Accepts volatility for higher returns';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get editEmail => 'Change e-mail';
+
+  @override
+  String get profileSaved => 'Profile updated!';
+
+  @override
+  String memberSince(String date) {
+    return 'Born: $date';
+  }
+
+  @override
+  String get chatSuggestion1 => 'How is my watchlist doing today?';
+
+  @override
+  String get chatSuggestion2 => 'What is P/E and how to read it?';
+
+  @override
+  String get chatSuggestion3 => 'Which of my assets pay dividends?';
+
+  @override
+  String get chatSuggestion4 => 'Summarize the latest news';
+
+  @override
+  String get chatDisclaimer => 'Informational only — not investment advice.';
+
+  @override
+  String get chatEmptyTitle => 'How can I help?';
+
+  @override
+  String get chatEmptySubtitle =>
+      'Ask about your assets, metrics or market news.';
+
+  @override
+  String get dataDelayed => 'Quotes may be delayed up to 15 min.';
+
+  @override
+  String get yourAssets => 'Your assets';
+
+  @override
+  String get priceNow => 'Price now';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get tapToFlip => 'Tap to flip';
+
+  @override
+  String get return12m => '12-month return';
+
+  @override
+  String get analystRating => 'Analyst rating';
+
+  @override
+  String get bornLabel => 'Born';
+
+  @override
+  String get settingsHint => 'Settings';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get backToCard => 'Back to card';
+
+  @override
+  String get investorMember => 'Investor';
+
+  @override
+  String get tapForSettings => 'Tap to see settings';
+
+  @override
+  String positionOf(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
+  String assetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count assets',
+      one: '$count asset',
+    );
+    return '$_temp0';
+  }
 }

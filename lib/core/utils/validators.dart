@@ -19,8 +19,11 @@ class Validators {
     return null;
   }
 
-  static String? required(String? value,
-      [String? label, AppLocalizations? l10n]) {
+  static String? required(
+    String? value, [
+    String? label,
+    AppLocalizations? l10n,
+  ]) {
     if (value == null || value.trim().isEmpty) {
       return l10n != null
           ? l10n.fieldRequired(label ?? l10n.field)

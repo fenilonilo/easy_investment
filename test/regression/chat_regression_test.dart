@@ -329,7 +329,7 @@ void main() {
     testWidgets('B09: "nova conversa" esquece a sessão persistida', (t) async {
       await abrirApp(t, T3FakeChatRepository(eventos: [_start, _doneOk]));
       await conversar(t, 'oi');
-      await t.tap(find.byIcon(Icons.add_comment_outlined));
+      await t.tap(find.byTooltip('Nova conversa'));
       await t.pump(const Duration(milliseconds: 500));
 
       final c2 = await abrirApp(t, T3FakeChatRepository());

@@ -28,14 +28,14 @@ class AiChatResponse {
   });
 
   factory AiChatResponse.fromJson(Map<String, dynamic> json) => AiChatResponse(
-        sessionId: json['session_id'] as String? ?? '',
-        runId: json['run_id'] as String?,
-        content: json['content'] as String? ?? '',
-        provider: json['provider'] as String? ?? '',
-        modelUsed: json['model_used'] as String? ?? '',
-        toolsUsed:
-            (json['tools_used'] as List?)?.cast<String>() ?? const <String>[],
-      );
+    sessionId: json['session_id'] as String? ?? '',
+    runId: json['run_id'] as String?,
+    content: json['content'] as String? ?? '',
+    provider: json['provider'] as String? ?? '',
+    modelUsed: json['model_used'] as String? ?? '',
+    toolsUsed:
+        (json['tools_used'] as List?)?.cast<String>() ?? const <String>[],
+  );
 
   bool get alterouWatchlist => toolsUsed.any(AiTools.alteraWatchlist);
 }
@@ -63,13 +63,13 @@ class AiSessionInfo {
       : null;
 
   factory AiSessionInfo.fromJson(Map<String, dynamic> json) => AiSessionInfo(
-        sessionId: json['session_id'] as String? ?? '',
-        createdAt: fromUnix(json['created_at']),
-        updatedAt: fromUnix(json['updated_at']),
-        runsCount: json['runs_count'] as int? ?? 0,
-        summary: json['summary'] as String?,
-        topics: (json['topics'] as List?)?.cast<String>() ?? const <String>[],
-      );
+    sessionId: json['session_id'] as String? ?? '',
+    createdAt: fromUnix(json['created_at']),
+    updatedAt: fromUnix(json['updated_at']),
+    runsCount: json['runs_count'] as int? ?? 0,
+    summary: json['summary'] as String?,
+    topics: (json['topics'] as List?)?.cast<String>() ?? const <String>[],
+  );
 
   /// `summary` vem null em conversas curtas — sempre com fallback.
   String get titulo => (summary != null && summary!.trim().isNotEmpty)
@@ -140,22 +140,19 @@ class AiTools {
 
   /// `name` pode vir null no evento `tool` — daí o fallback genérico.
   static String rotulo(String? name) => switch (name) {
-        'cotacao_atual' || 'get_current_stock_price' => 'Consultando cotação…',
-        'historico_precos' ||
-        'get_historical_stock_prices' =>
-          'Buscando histórico…',
-        'resumo_financeiro' ||
-        'get_stock_fundamentals' ||
-        'get_key_financial_ratios' =>
-          'Lendo indicadores…',
-        'historico_dividendos' => 'Verificando dividendos…',
-        'noticias_do_ativo' || 'get_company_news' => 'Lendo notícias…',
-        'buscar_ativos' => 'Procurando o ativo…',
-        'adicionar_a_watchlist' ||
-        'remover_da_watchlist' =>
-          'Atualizando sua watchlist…',
-        _ => 'Pesquisando…',
-      };
+    'cotacao_atual' || 'get_current_stock_price' => 'Consultando cotação…',
+    'historico_precos' ||
+    'get_historical_stock_prices' => 'Buscando histórico…',
+    'resumo_financeiro' ||
+    'get_stock_fundamentals' ||
+    'get_key_financial_ratios' => 'Lendo indicadores…',
+    'historico_dividendos' => 'Verificando dividendos…',
+    'noticias_do_ativo' || 'get_company_news' => 'Lendo notícias…',
+    'buscar_ativos' => 'Procurando o ativo…',
+    'adicionar_a_watchlist' ||
+    'remover_da_watchlist' => 'Atualizando sua watchlist…',
+    _ => 'Pesquisando…',
+  };
 }
 
 /// Erro do agente já traduzido para mensagem de tela.
@@ -181,16 +178,14 @@ class AiApiException implements Exception {
   }
 
   String get mensagemAmigavel => switch (statusCode) {
-        401 => 'Sua sessão expirou. Entre novamente.',
-        404 => 'Conversa não encontrada.',
-        422 => 'Mensagem inválida: $message',
-        429 => 'O assistente atingiu o limite de uso. Aguarde um instante.',
-        500 => 'O assistente teve um problema. Tente de novo.',
-        502 ||
-        503 =>
-          'O assistente está indisponível. Tente em alguns instantes.',
-        _ => AiApiException.amigavelDeDetalhe(message),
-      };
+    401 => 'Sua sessão expirou. Entre novamente.',
+    404 => 'Conversa não encontrada.',
+    422 => 'Mensagem inválida: $message',
+    429 => 'O assistente atingiu o limite de uso. Aguarde um instante.',
+    500 => 'O assistente teve um problema. Tente de novo.',
+    502 || 503 => 'O assistente está indisponível. Tente em alguns instantes.',
+    _ => AiApiException.amigavelDeDetalhe(message),
+  };
 
   /// `detail` do SSE/HTTP pode ser JSON cru do provedor (Gemini). Extrai a
   /// mensagem útil e traduz limite de uso/indisponibilidade.

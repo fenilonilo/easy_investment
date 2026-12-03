@@ -3,6 +3,7 @@ import '../../../l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/validators.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 
@@ -46,7 +47,8 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
     if (picked != null) {
       setState(() {
         _birthDate = picked;
-        _birthDateCtrl.text = '${picked.day.toString().padLeft(2, '0')}/'
+        _birthDateCtrl.text =
+            '${picked.day.toString().padLeft(2, '0')}/'
             '${picked.month.toString().padLeft(2, '0')}/${picked.year}';
       });
     }
@@ -65,7 +67,9 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
         '${_birthDate!.year.toString().padLeft(4, '0')}-'
         '${_birthDate!.month.toString().padLeft(2, '0')}-'
         '${_birthDate!.day.toString().padLeft(2, '0')}';
-    await ref.read(authNotifierProvider.notifier).register(
+    await ref
+        .read(authNotifierProvider.notifier)
+        .register(
           name: _nameCtrl.text.trim(),
           email: _emailCtrl.text.trim(),
           password: _pwdCtrl.text,
@@ -80,9 +84,9 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
       if (state.status == AuthStatus.success) {
         context.go('/home');
       } else if (state.status == AuthStatus.error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(state.error ?? 'Erro')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(state.error ?? 'Erro')));
       }
     });
 
@@ -101,9 +105,12 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.yourInfo,
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.bold)),
+                Text(l10n.yourInfo, style: theme.textTheme.headlineSmall),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.investorProfileDesc,
+                  style: TextStyle(color: context.palette.textMuted),
+                ),
                 const SizedBox(height: 24),
                 TextFormField(
                   controller: _nameCtrl,
@@ -136,11 +143,12 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
                     labelText: l10n.password,
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
-                      icon: Icon(_obscure
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined),
-                      onPressed: () =>
-                          setState(() => _obscure = !_obscure),
+                      icon: Icon(
+                        _obscure
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
+                      onPressed: () => setState(() => _obscure = !_obscure),
                     ),
                   ),
                 ),
@@ -162,19 +170,24 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
-                  value: _investorProfile,
+                  initialValue: _investorProfile,
                   decoration: InputDecoration(
                     labelText: l10n.investorProfile,
                     prefixIcon: Icon(Icons.show_chart_rounded),
                   ),
                   items: [
                     DropdownMenuItem(
-                        value: 'CONSERVATIVE',
-                        child: Text(l10n.conservative)),
+                      value: 'CONSERVATIVE',
+                      child: Text(l10n.conservative),
+                    ),
                     DropdownMenuItem(
-                        value: 'MODERATE', child: Text(l10n.moderate)),
+                      value: 'MODERATE',
+                      child: Text(l10n.moderate),
+                    ),
                     DropdownMenuItem(
-                        value: 'AGGRESSIVE', child: Text(l10n.aggressive)),
+                      value: 'AGGRESSIVE',
+                      child: Text(l10n.aggressive),
+                    ),
                   ],
                   onChanged: (v) {
                     HapticFeedback.selectionClick();
@@ -182,14 +195,18 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
                   },
                 ),
                 const SizedBox(height: 32),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
+                ElevatedButton(
+                  onPressed: isLoading ? null : _submit,
                   child: isLoading
-                      ? const Center(child: CircularProgressIndicator())
-                      : ElevatedButton(
-                          onPressed: _submit,
-                          child: Text(l10n.createAccount),
-                        ),
+                      ? SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.4,
+                            color: context.palette.onBrand,
+                          ),
+                        )
+                      : Text(l10n.createAccount),
                 ),
                 const SizedBox(height: 16),
                 Row(

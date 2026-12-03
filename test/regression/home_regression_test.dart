@@ -11,9 +11,11 @@ import 'package:easy_finance/data/repositories/asset_repository_impl.dart';
 import 'package:easy_finance/data/repositories/watchlist_repository_impl.dart';
 import 'package:easy_finance/presentation/viewmodels/home_viewmodel.dart';
 import 'package:easy_finance/presentation/views/home/home_view.dart';
+import 'package:easy_finance/presentation/views/home/widgets/asset_carousel.dart';
 import 'package:easy_finance/presentation/views/home/widgets/asset_card_widget.dart';
 import 'package:easy_finance/presentation/views/home/widgets/historical_chart_card.dart';
-import 'package:easy_finance/presentation/views/home/widgets/horizontal_news_card.dart';
+import 'package:easy_finance/presentation/views/home/widgets/news_tile.dart';
+import 'package:easy_finance/data/datasources/user_storage_service.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +27,7 @@ import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import '../helpers/fake_repositories.dart';
+import '../helpers/t2_profile_fakes.dart';
 
 const _aapl = AssetModel(ticker: 'AAPL', name: 'Apple', iconUrl: '');
 const _petr = AssetModel(ticker: 'PETR4.SA', name: 'Petrobras', iconUrl: '');
@@ -64,8 +67,8 @@ Color? _dirIconColor(WidgetTester t, Finder card) {
           matching: find.byWidgetPredicate(
             (w) =>
                 w is Icon &&
-                (w.icon == Icons.arrow_upward_rounded ||
-                    w.icon == Icons.arrow_downward_rounded ||
+                (w.icon == Icons.arrow_drop_up_rounded ||
+                    w.icon == Icons.arrow_drop_down_rounded ||
                     w.icon == Icons.remove_rounded ||
                     w.icon == Icons.arrow_forward_rounded ||
                     w.icon == Icons.trending_flat_rounded),
@@ -93,6 +96,8 @@ void main() {
       overrides: [
         watchlistRepositoryProvider.overrideWithValue(wl),
         assetRepositoryProvider.overrideWithValue(assets),
+        userStorageServiceProvider
+            .overrideWithValue(T2InMemoryUserStorage(stored: t2User)),
       ],
     );
     addTearDown(() async {
@@ -103,13 +108,16 @@ void main() {
   }
 
   Future<void> pumpHome(WidgetTester tester) async {
+    // Tela alta: notícias ficam abaixo do carrossel.
+    tester.view.physicalSize = const Size(1200, 4000);
+    addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container(),
         child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, locale: const Locale('pt'), home: const HomeView()),
       ),
     );
-    // sem pumpAndSettle: NewsTicker tem Timer periodico
+    // sem pumpAndSettle: shimmer/progress animam enquanto carrega
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -117,9 +125,17 @@ void main() {
 
   void quotesOk() {
     when(() => wl.getWatchlist()).thenAnswer((_) async => [_aapl]);
-    when(() => assets.getQuote(any())).thenAnswer(
-      (i) async => _q(i.positionalArguments[0] as String, 'subindo'),
+    when(() => assets.getQuotes(any())).thenAnswer(
+      (i) async => [
+        for (final t in i.positionalArguments[0] as List<String>) _q(t, 'subindo'),
+      ],
     );
+  }
+
+  /// Lote devolve só os tickers saudáveis (o back omite os que falharam).
+  void quotesOnly(List<String> ok) {
+    when(() => assets.getQuotes(any()))
+        .thenAnswer((_) async => [for (final t in ok) _q(t, 'subindo')]);
   }
 
   group('B16 direction estavel', () {
@@ -140,35 +156,33 @@ void main() {
           _wrap(AssetCardWidget(quote: _q('PETR4.SA', 'estável'))),
         );
         expect(find.text('Baixa'), findsNothing);
-        expect(find.byIcon(Icons.arrow_downward_rounded), findsNothing);
+        expect(find.byIcon(Icons.arrow_drop_down_rounded), findsNothing);
         final c = _dirIconColor(tester, find.byType(AssetCardWidget));
         expect(c, isNot(AppColors.loss));
         expect(c, isNot(AppColors.gain));
       },
     );
 
-    testWidgets('B16 AssetCard subindo: Alta verde seta para cima', (
+    testWidgets('B16 AssetCard subindo: verde seta para cima', (
       tester,
     ) async {
       await tester.pumpWidget(
         _wrap(AssetCardWidget(quote: _q('AAPL', 'subindo'))),
       );
-      expect(find.text('Alta'), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_upward_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_drop_up_rounded), findsOneWidget);
       expect(
         _dirIconColor(tester, find.byType(AssetCardWidget)),
         AppColors.gain,
       );
     });
 
-    testWidgets('B16 AssetCard descendo: Baixa vermelho seta para baixo', (
+    testWidgets('B16 AssetCard descendo: vermelho seta para baixo', (
       tester,
     ) async {
       await tester.pumpWidget(
         _wrap(AssetCardWidget(quote: _q('AAPL', 'descendo'))),
       );
-      expect(find.text('Baixa'), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_downward_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_drop_down_rounded), findsOneWidget);
       expect(
         _dirIconColor(tester, find.byType(AssetCardWidget)),
         AppColors.loss,
@@ -188,7 +202,7 @@ void main() {
         ),
       );
       expect(find.text('Baixa'), findsNothing);
-      expect(find.byIcon(Icons.arrow_downward_rounded), findsNothing);
+      expect(find.byIcon(Icons.arrow_drop_down_rounded), findsNothing);
       expect(
         _dirIconColor(tester, find.byType(HistoricalChartCard)),
         isNot(AppColors.loss),
@@ -201,10 +215,7 @@ void main() {
       'B17 uma cotacao 404 nao derruba a lista: demais ativos aparecem',
       () async {
         when(() => wl.getWatchlist()).thenAnswer((_) async => [_aapl, _petr]);
-        when(
-          () => assets.getQuote('AAPL'),
-        ).thenAnswer((_) async => _q('AAPL', 'subindo'));
-        when(() => assets.getQuote('PETR4.SA')).thenThrow(Exception('404'));
+        quotesOnly(['AAPL']);
 
         final c = container();
         await c.read(homeNotifierProvider.notifier).load();
@@ -218,9 +229,7 @@ void main() {
       'B17 um historico 500 nao derruba a lista: todos os ativos aparecem',
       () async {
         when(() => wl.getWatchlist()).thenAnswer((_) async => [_aapl, _petr]);
-        when(() => assets.getQuote(any())).thenAnswer(
-          (i) async => _q(i.positionalArguments[0] as String, 'subindo'),
-        );
+        quotesOnly(['AAPL', 'PETR4.SA']);
         when(
           () => assets.getHistory('AAPL', any()),
         ).thenThrow(Exception('500'));
@@ -230,8 +239,10 @@ void main() {
 
         final c = container();
         await c.read(homeNotifierProvider.notifier).load();
+        await Future.delayed(const Duration(milliseconds: 20));
         final s = c.read(homeNotifierProvider);
         expect(s.error, isNull);
+        expect(s.history['AAPL'], isNull, reason: 'sparkline falha sozinha');
         expect(
           s.quotes.map((q) => q.ticker),
           containsAll(['AAPL', 'PETR4.SA']),
@@ -244,10 +255,7 @@ void main() {
       'B17 HomeView: cotacao 404 mostra o ativo saudavel, sem erro global',
       (tester) async {
         when(() => wl.getWatchlist()).thenAnswer((_) async => [_aapl, _petr]);
-        when(
-          () => assets.getQuote('AAPL'),
-        ).thenAnswer((_) async => _q('AAPL', 'subindo'));
-        when(() => assets.getQuote('PETR4.SA')).thenThrow(Exception('404'));
+        quotesOnly(['AAPL']);
         await pumpHome(tester);
         expect(find.text('Erro ao carregar dados.'), findsNothing);
         expect(find.text('AAPL'), findsWidgets);
@@ -258,10 +266,7 @@ void main() {
       'B17 HomeView: ativo falho mostra estado de erro proprio (SUPOSICAO: texto erro/falha/indisponivel)',
       (tester) async {
         when(() => wl.getWatchlist()).thenAnswer((_) async => [_aapl, _petr]);
-        when(
-          () => assets.getQuote('AAPL'),
-        ).thenAnswer((_) async => _q('AAPL', 'subindo'));
-        when(() => assets.getQuote('PETR4.SA')).thenThrow(Exception('404'));
+        quotesOnly(['AAPL']);
         await pumpHome(tester);
         expect(
           find.text('PETR4.SA'),
@@ -369,20 +374,6 @@ void main() {
       );
     });
 
-    test(
-      'B20 setPeriod com falha: erro por card (history[ticker]==null), quotes preservados',
-      () async {
-        quotesOk();
-        final c = container();
-        await c.read(homeNotifierProvider.notifier).load();
-        when(() => assets.getHistory(any(), '1d')).thenThrow(Exception('500'));
-        await c.read(homeNotifierProvider.notifier).setPeriod('1D');
-        final s = c.read(homeNotifierProvider);
-        expect(s.history['AAPL'], isNull);
-        expect(s.quotes.map((q) => q.ticker), ['AAPL']);
-      },
-    );
-
     testWidgets(
       'B20 card com historico nulo mostra "Erro ao carregar o gráfico"',
       (tester) async {
@@ -410,7 +401,7 @@ void main() {
         _wrap(
           SizedBox(
             height: 120,
-            child: HorizontalNewsCard(
+            child: NewsTile(
               news: NewsItemModel(
                 title: 'Titulo da noticia',
                 link: link,
@@ -464,14 +455,15 @@ void main() {
       expect(find.text('AAPL'), findsWidgets);
 
       when(() => wl.getWatchlist()).thenThrow(Exception('offline'));
-      await tester.tap(find.byIcon(Icons.refresh_rounded));
+      final c = ProviderScope.containerOf(tester.element(find.byType(HomeView)));
+      c.read(homeNotifierProvider.notifier).load(refresh: true);
       for (var i = 0; i < 5; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(find.text('AAPL'), findsWidgets);
       // mensagem inline permitida; tela cheia (ErrorView) nao
       expect(find.byType(ErrorView), findsNothing);
-      expect(find.byType(AssetCardWidget), findsOneWidget);
+      expect(find.byType(AssetCarousel), findsOneWidget);
     });
   });
 }

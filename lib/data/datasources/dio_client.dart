@@ -19,7 +19,8 @@ final logoutCallbackProvider = StateProvider<void Function()>(
     rootMessengerKey.currentState
       ?..hideCurrentSnackBar()
       ..showSnackBar(
-          const SnackBar(content: Text('Sessão expirada. Faça login novamente.')));
+        const SnackBar(content: Text('Sessão expirada. Faça login novamente.')),
+      );
   },
 );
 
