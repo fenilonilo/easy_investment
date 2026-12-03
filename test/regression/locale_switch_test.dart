@@ -1,4 +1,5 @@
 import 'package:easy_finance/core/theme/locale_service.dart';
+import 'package:easy_finance/core/widgets/flip_card.dart';
 import 'package:easy_finance/data/datasources/user_storage_service.dart';
 import 'package:easy_finance/l10n/app_localizations.dart';
 import 'package:easy_finance/presentation/views/account/account_view.dart';
@@ -42,5 +43,17 @@ void main() {
     await t.tap(find.text('Português'));
     await t.pumpAndSettle();
     expect(find.text('Conta'), findsOneWidget);
+
+    // Toque no canto do cartão: volta para a frente; de novo: vira.
+    final card = find
+        .descendant(of: find.byType(FlipCard), matching: find.byType(SizedBox))
+        .first;
+    await t.tapAt(t.getRect(card).bottomRight - const Offset(4, 4));
+    await t.pumpAndSettle();
+    expect(find.text('Configurações'), findsOneWidget);
+    expect(find.text('Escuro'), findsNothing);
+    await t.tapAt(t.getRect(card).topLeft + const Offset(4, 4));
+    await t.pumpAndSettle();
+    expect(find.text('Escuro'), findsOneWidget);
   });
 }

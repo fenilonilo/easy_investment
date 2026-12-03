@@ -3,6 +3,7 @@ class ApiEndpoints {
   static const String register = '/user/register';
   static String updateUser(String id) => '/user/update/$id';
   static String deleteUser(String id) => '/user/delete/$id';
+  static const String avatar = '/user/me/avatar';
   static const String assets = '/assets';
   static String assetQuote(String ticker) => '/assets/$ticker';
   static const String assetQuotes = '/assets/quotes';

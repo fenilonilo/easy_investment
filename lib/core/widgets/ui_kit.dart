@@ -18,11 +18,6 @@ class BrandMark extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFFD978), AppColors.primaryDark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
         borderRadius: BorderRadius.circular(size * 0.28),
         boxShadow: [
           BoxShadow(
@@ -32,11 +27,8 @@ class BrandMark extends StatelessWidget {
           ),
         ],
       ),
-      child: Icon(
-        Icons.insights_rounded,
-        color: const Color(0xFF1A1406),
-        size: size * 0.56,
-      ),
+      // Gerado por tool/gen_icons.py (mesma arte do ícone do app).
+      child: Image.asset('assets/images/logo.png', width: size, height: size),
     );
   }
 }
@@ -121,7 +113,8 @@ class AssetAvatar extends StatelessWidget {
 
   Widget _logo(String url, Widget fallback) {
     if (url.isEmpty) return fallback;
-    final pad = EdgeInsets.all(size * 0.14);
+    // Respiro pequeno: logos em forma de palavra (ex.: Ambev) ficam legíveis.
+    final pad = EdgeInsets.all(size * 0.08);
     // Web: <img> direto (os CDNs de logo não mandam CORS; o fetch do CanvasKit falharia).
     // O recuo vale só para a imagem carregada; o fallback ocupa a caixa toda.
     return kIsWeb
@@ -338,7 +331,16 @@ class AppCard extends StatelessWidget {
 class InitialsAvatar extends StatelessWidget {
   final String name;
   final double size;
-  const InitialsAvatar({super.key, required this.name, this.size = 40});
+
+  /// Foto de perfil; null mostra as iniciais.
+  final Uint8List? photo;
+
+  const InitialsAvatar({
+    super.key,
+    required this.name,
+    this.size = 40,
+    this.photo,
+  });
 
   static String initialsOf(String name) {
     final parts = name
@@ -352,27 +354,37 @@ class InitialsAvatar extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    alignment: Alignment.center,
-    decoration: const BoxDecoration(
-      shape: BoxShape.circle,
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [Color(0xFFFFD978), AppColors.primaryDark],
-      ),
-    ),
-    child: Text(
-      initialsOf(name),
-      style: TextStyle(
-        color: const Color(0xFF1A1406),
-        fontWeight: FontWeight.w800,
-        fontSize: size * 0.34,
-      ),
-    ),
-  );
+  Widget build(BuildContext context) => photo != null
+      ? ClipOval(
+          child: Image.memory(
+            photo!,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+          ),
+        )
+      : Container(
+          width: size,
+          height: size,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFFFFD978), AppColors.primaryDark],
+            ),
+          ),
+          child: Text(
+            initialsOf(name),
+            style: TextStyle(
+              color: const Color(0xFF1A1406),
+              fontWeight: FontWeight.w800,
+              fontSize: size * 0.34,
+            ),
+          ),
+        );
 }
 
 /// Botão redondo com borda fina (cabeçalhos).

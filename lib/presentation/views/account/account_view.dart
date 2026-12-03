@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/locale_service.dart';
@@ -91,7 +93,6 @@ class AccountView extends ConsumerWidget {
               FlipCard(
                 height: _cardH,
                 maxWidth: _cardMaxW,
-                tapToFlip: false,
                 semanticLabel: l10n.tapForSettings,
                 front: _MemberFront(user: user),
                 back: _MemberBack(
@@ -338,51 +339,169 @@ class _EmvChip extends StatelessWidget {
   );
 }
 
-/// Iniciais num disco grafite com anel de ouro.
-class _Photo extends StatelessWidget {
+/// Foto (ou iniciais) num disco grafite com anel de ouro. Toque: trocar/remover.
+class _Photo extends ConsumerWidget {
   final String name;
   const _Photo({required this.name});
 
+  Future<void> _pick(WidgetRef ref, ImageSource source) async {
+    // 512 px / q85: foto de cartão fica bem abaixo do limite de 2 MB do back.
+    final file = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 512,
+      maxHeight: 512,
+      imageQuality: 85,
+    );
+    if (file == null) return;
+    await ref
+        .read(profileNotifierProvider.notifier)
+        .uploadAvatar(await file.readAsBytes(), file.name);
+  }
+
+  void _menu(BuildContext context, WidgetRef ref, bool hasPhoto) {
+    final l10n = AppLocalizations.of(context)!;
+    showModalBottomSheet<void>(
+      context: context,
+      // Acima da barra de navegação flutuante do shell.
+      useRootNavigator: true,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                l10n.photoChange,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.photoGallery),
+              onTap: () {
+                Navigator.pop(sheet);
+                _pick(ref, ImageSource.gallery);
+              },
+            ),
+            if (!kIsWeb)
+              ListTile(
+                leading: const Icon(Icons.photo_camera_outlined),
+                title: Text(l10n.photoCamera),
+                onTap: () {
+                  Navigator.pop(sheet);
+                  _pick(ref, ImageSource.camera);
+                },
+              ),
+            if (hasPhoto)
+              ListTile(
+                leading: const Icon(
+                  Icons.delete_outline,
+                  color: AppColors.loss,
+                ),
+                title: Text(
+                  l10n.photoRemove,
+                  style: const TextStyle(color: AppColors.loss),
+                ),
+                onTap: () {
+                  Navigator.pop(sheet);
+                  ref.read(profileNotifierProvider.notifier).removeAvatar();
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => Container(
-    width: 108,
-    height: 108,
-    padding: const EdgeInsets.all(4),
-    decoration: const BoxDecoration(
-      shape: BoxShape.circle,
-      gradient: SweepGradient(
-        startAngle: 3.5,
-        endAngle: 3.5 + 6.2832,
-        colors: [
-          AppColors.primary,
-          Color(0xFFFFE7A3),
-          AppColors.primaryDark,
-          AppColors.primary,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final photo = ref.watch(profileNotifierProvider.select((s) => s.avatar));
+    final busy = ref.watch(profileNotifierProvider.select((s) => s.avatarBusy));
+    return GestureDetector(
+      onTap: busy ? null : () => _menu(context, ref, photo != null),
+      child: Stack(
+        children: [
+          Container(
+            width: 108,
+            height: 108,
+            padding: const EdgeInsets.all(4),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: SweepGradient(
+                startAngle: 3.5,
+                endAngle: 3.5 + 6.2832,
+                colors: [
+                  AppColors.primary,
+                  Color(0xFFFFE7A3),
+                  AppColors.primaryDark,
+                  AppColors.primary,
+                ],
+                tileMode: TileMode.repeated,
+              ),
+            ),
+            child: Container(
+              alignment: Alignment.center,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFF1E242F), width: 3),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF3A4558), Color(0xFF1E242F)],
+                ),
+              ),
+              child: busy
+                  ? const SizedBox(
+                      width: 28,
+                      height: 28,
+                      child: CircularProgressIndicator(strokeWidth: 2.5),
+                    )
+                  : photo != null
+                  ? Image.memory(
+                      photo,
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.cover,
+                      gaplessPlayback: true,
+                    )
+                  : Text(
+                      InitialsAvatar.initialsOf(name),
+                      style: const TextStyle(
+                        color: Color(0xFFF2F4F7),
+                        fontSize: 36,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+            ),
+          ),
+          // Selo de câmera: indica que a foto é editável.
+          Positioned(
+            right: 2,
+            bottom: 2,
+            child: Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary,
+                border: Border.all(color: const Color(0xFF1E242F), width: 2),
+              ),
+              child: const Icon(
+                Icons.photo_camera_rounded,
+                size: 16,
+                color: Color(0xFF1A1406),
+              ),
+            ),
+          ),
         ],
-        tileMode: TileMode.repeated,
       ),
-    ),
-    child: Container(
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: const Color(0xFF1E242F), width: 3),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF3A4558), Color(0xFF1E242F)],
-        ),
-      ),
-      child: Text(
-        InitialsAvatar.initialsOf(name),
-        style: const TextStyle(
-          color: Color(0xFFF2F4F7),
-          fontSize: 36,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-    ),
-  );
+    );
+  }
 }
 
 class _Fact extends StatelessWidget {

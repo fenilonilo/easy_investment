@@ -79,5 +79,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Escolher uma foto de perfil para o seu cartão.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Tirar uma foto de perfil para o seu cartão.</string>
 </dict>
 </plist>

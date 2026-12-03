@@ -39,4 +39,19 @@ void main() {
       expect(carouselLayout(800, 20).visible, 3);
     },
   );
+
+  test('carrossel: vão igual entre cartões encolhidos', () {
+    const w = 260.0, spacing = 255.0;
+    double half(int k) => w * (1 - (k < 1.5 ? k : 1.5) * 0.13) / 2;
+    final gaps = [
+      for (var k = 0; k < 3; k++)
+        carouselCentre(k + 1.0, w, spacing) -
+            carouselCentre(k.toDouble(), w, spacing) -
+            half(k) -
+            half(k + 1),
+    ];
+    for (final g in gaps) {
+      expect(g, closeTo(spacing * 0.05, 0.001));
+    }
+  });
 }

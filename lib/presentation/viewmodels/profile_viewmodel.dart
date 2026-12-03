@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/datasources/api_endpoints.dart';
@@ -13,6 +15,10 @@ class ProfileState {
   final UserModel? user;
   final bool loadFailed;
 
+  /// Bytes da foto de perfil (null = sem foto, mostra iniciais).
+  final Uint8List? avatar;
+  final bool avatarBusy;
+
   const ProfileState({
     this.loading = true,
     this.saving = false,
@@ -20,6 +26,8 @@ class ProfileState {
     this.successMessage,
     this.user,
     this.loadFailed = false,
+    this.avatar,
+    this.avatarBusy = false,
   });
 
   ProfileState copyWith({
@@ -29,6 +37,9 @@ class ProfileState {
     String? successMessage,
     UserModel? user,
     bool? loadFailed,
+    Uint8List? avatar,
+    bool clearAvatar = false,
+    bool? avatarBusy,
   }) => ProfileState(
     loading: loading ?? this.loading,
     saving: saving ?? this.saving,
@@ -36,6 +47,8 @@ class ProfileState {
     successMessage: successMessage,
     user: user ?? this.user,
     loadFailed: loadFailed ?? this.loadFailed,
+    avatar: clearAvatar ? null : (avatar ?? this.avatar),
+    avatarBusy: avatarBusy ?? this.avatarBusy,
   );
 }
 
@@ -49,6 +62,9 @@ String _apiError(Object e, String fallback) {
         return detail is String ? detail : 'Dados inválidos.';
       case 404:
         return 'Usuário não encontrado.';
+      case 413:
+      case 415:
+        return detail is String ? detail : 'Imagem inválida.';
       case 422:
         return 'Dados inválidos.';
     }
@@ -74,6 +90,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
       final user = await _ref.read(userStorageServiceProvider).readUser();
       if (!mounted) return;
       state = state.copyWith(loading: false, user: user);
+      if (user != null) _loadAvatar();
     } catch (e) {
       if (!mounted) return;
       state = state.copyWith(
@@ -108,13 +125,9 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
           'investor_profile': investorProfile,
         },
       );
-      final updated = UserModel(
-        id: user.id,
-        name: user.name,
+      final updated = user.copyWith(
         email: email,
-        birthDate: user.birthDate,
         investorProfile: investorProfile,
-        isActive: user.isActive,
       );
       await _ref.read(userStorageServiceProvider).saveUser(updated);
       state = state.copyWith(
@@ -128,6 +141,73 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
         saving: false,
         error: _apiError(e, 'Erro ao atualizar perfil.'),
       );
+      return false;
+    }
+  }
+
+  Future<void> _loadAvatar() async {
+    try {
+      final res = await _ref
+          .read(dioClientProvider)
+          .get<List<int>>(
+            ApiEndpoints.avatar,
+            options: Options(responseType: ResponseType.bytes),
+          );
+      if (!mounted || res.data == null) return;
+      state = state.copyWith(avatar: Uint8List.fromList(res.data!));
+    } catch (_) {
+      // Sem foto (404) ou rede fora: fica com as iniciais.
+    }
+  }
+
+  /// Envia ou troca a foto. [bytes] já reduzidos pelo picker (≤ 2 MB no back).
+  Future<bool> uploadAvatar(Uint8List bytes, String filename) async {
+    state = state.copyWith(avatarBusy: true, error: null);
+    try {
+      await _ref
+          .read(dioClientProvider)
+          .put(
+            ApiEndpoints.avatar,
+            data: FormData.fromMap({
+              'file': MultipartFile.fromBytes(bytes, filename: filename),
+            }),
+          );
+      if (!mounted) return false;
+      state = state.copyWith(
+        avatar: bytes,
+        avatarBusy: false,
+        successMessage: 'Foto atualizada!',
+      );
+      return true;
+    } catch (e) {
+      if (mounted) {
+        state = state.copyWith(
+          avatarBusy: false,
+          error: _apiError(e, 'Erro ao enviar a foto.'),
+        );
+      }
+      return false;
+    }
+  }
+
+  Future<bool> removeAvatar() async {
+    state = state.copyWith(avatarBusy: true, error: null);
+    try {
+      await _ref.read(dioClientProvider).delete(ApiEndpoints.avatar);
+      if (!mounted) return false;
+      state = state.copyWith(
+        clearAvatar: true,
+        avatarBusy: false,
+        successMessage: 'Foto removida.',
+      );
+      return true;
+    } catch (e) {
+      if (mounted) {
+        state = state.copyWith(
+          avatarBusy: false,
+          error: _apiError(e, 'Erro ao remover a foto.'),
+        );
+      }
       return false;
     }
   }

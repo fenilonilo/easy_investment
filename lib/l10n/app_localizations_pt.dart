@@ -551,6 +551,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsHint => 'Configurações';
 
   @override
+  String get photoChange => 'Foto de perfil';
+
+  @override
+  String get photoGallery => 'Escolher da galeria';
+
+  @override
+  String get photoCamera => 'Tirar foto';
+
+  @override
+  String get photoRemove => 'Remover foto';
+
+  @override
   String get themeLight => 'Claro';
 
   @override

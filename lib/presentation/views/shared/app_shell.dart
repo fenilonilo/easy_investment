@@ -19,30 +19,55 @@ class AppShell extends StatelessWidget {
       // altura dela em MediaQuery.padding.bottom.
       extendBody: true,
       body: shell,
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.only(bottom: 14),
-        child: Center(
-          heightFactor: 1,
-          child: PillNav(
-            index: shell.currentIndex,
-            onSelect: (i) {
-              HapticFeedback.selectionClick();
-              shell.goBranch(i, initialLocation: i == shell.currentIndex);
-            },
-            items: [
-              (
-                (Color c) => Icon(Icons.show_chart_rounded, color: c, size: 22),
-                l10n.market,
+      // Degradê para o fundo atrás da barra: o conteúdo some suave sob ela.
+      bottomNavigationBar: Stack(
+        children: [
+          Positioned.fill(
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      context.palette.bg.withValues(alpha: 0),
+                      context.palette.bg.withValues(alpha: 0.92),
+                    ],
+                  ),
+                ),
               ),
-              ((Color c) => AssistantIcon(color: c, size: 22), l10n.assistant),
-              (
-                (Color c) =>
-                    Icon(Icons.person_outline_rounded, color: c, size: 22),
-                l10n.account,
-              ),
-            ],
+            ),
           ),
-        ),
+          SafeArea(
+            minimum: const EdgeInsets.only(bottom: 14),
+            child: Center(
+              heightFactor: 1,
+              child: PillNav(
+                index: shell.currentIndex,
+                onSelect: (i) {
+                  HapticFeedback.selectionClick();
+                  shell.goBranch(i, initialLocation: i == shell.currentIndex);
+                },
+                items: [
+                  (
+                    (Color c) =>
+                        Icon(Icons.show_chart_rounded, color: c, size: 22),
+                    l10n.market,
+                  ),
+                  (
+                    (Color c) => AssistantIcon(color: c, size: 22),
+                    l10n.assistant,
+                  ),
+                  (
+                    (Color c) =>
+                        Icon(Icons.person_outline_rounded, color: c, size: 22),
+                    l10n.account,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

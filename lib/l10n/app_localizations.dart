@@ -1112,6 +1112,30 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settingsHint;
 
+  /// No description provided for @photoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo'**
+  String get photoChange;
+
+  /// No description provided for @photoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get photoGallery;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get photoCamera;
+
+  /// No description provided for @photoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get photoRemove;
+
   /// No description provided for @themeLight.
   ///
   /// In en, this message translates to:

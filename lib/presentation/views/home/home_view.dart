@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,15 +59,28 @@ class HomeView extends ConsumerWidget {
         bottom: false,
         child: RefreshIndicator(
           onRefresh: () => notifier.load(refresh: true),
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              const SliverToBoxAdapter(child: _Greeting()),
-              if (body == null)
-                ..._contentSlivers(context, state, notifier)
-              else
-                SliverFillRemaining(hasScrollBody: false, child: body),
-            ],
+          // Em monitor largo o conteúdo fica numa coluna central de até
+          // 1100 px; a rolagem continua valendo na largura toda.
+          child: LayoutBuilder(
+            builder: (context, c) => CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: math.max(0, (c.maxWidth - 1100) / 2),
+                  ),
+                  sliver: SliverMainAxisGroup(
+                    slivers: [
+                      const SliverToBoxAdapter(child: _Greeting()),
+                      if (body == null)
+                        ..._contentSlivers(context, state, notifier),
+                    ],
+                  ),
+                ),
+                if (body != null)
+                  SliverFillRemaining(hasScrollBody: false, child: body),
+              ],
+            ),
           ),
         ),
       ),
@@ -82,6 +96,7 @@ class _Greeting extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final p = context.palette;
     final name = ref.watch(profileNotifierProvider.select((s) => s.user?.name));
+    final photo = ref.watch(profileNotifierProvider.select((s) => s.avatar));
     final first = (name ?? '').trim().split(' ').first;
     final hour = DateTime.now().hour;
     final hello = hour < 12
@@ -96,7 +111,7 @@ class _Greeting extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
       child: Row(
         children: [
-          InitialsAvatar(name: name ?? '', size: 42),
+          InitialsAvatar(name: name ?? '', size: 42, photo: photo),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

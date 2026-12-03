@@ -27,6 +27,8 @@ const _maxSpacing = 300.0;
 ({bool fit, int visible, double spacing, double strip, bool peek})
 carouselLayout(double width, int n) {
   final byWidth = width < 640 ? 1 : (width < 1000 ? 3 : 5);
+  // Com mais de um cartão, a faixa respeita a margem de 20 px da página.
+  if (byWidth > 1) width -= 40;
   if (n <= byWidth) {
     final spacing = math.min(width / math.max(n, 1), _maxSpacing);
     return (
@@ -53,6 +55,25 @@ carouselLayout(double width, int n) {
 
 /// Recorta só nas laterais: sombra e elevação do cartão podem passar em cima
 /// e embaixo.
+double _shrink(num a) => 1 - math.min(a, 1.5) * 0.13;
+
+/// Distância do centro do cartão que está a [a] páginas do foco, para que o
+/// vão entre cartões vizinhos (já encolhidos) seja sempre o mesmo: 5% do passo.
+@visibleForTesting
+double carouselCentre(double a, double w, double spacing) =>
+    _centre(a, w, spacing);
+
+double _centre(double a, double w, double spacing) {
+  final gap = spacing * 0.05;
+  double step(int k) => w * (_shrink(k) + _shrink(k + 1)) / 2 + gap;
+  var x = 0.0;
+  var k = 0;
+  for (; k + 1 <= a; k++) {
+    x += step(k);
+  }
+  return x + (a - k) * step(k);
+}
+
 class _SideClip extends CustomClipper<Rect> {
   @override
   Rect getClip(Size size) =>
@@ -243,13 +264,16 @@ class _AssetCarouselState extends State<AssetCarousel> {
                           : ctrl.initialPage.toDouble();
                       final o = i - page;
                       final a = o.abs();
+                      final dx =
+                          o.sign *
+                          (_centre(a, _cardW * scale, spacing) - a * spacing);
                       return OverflowBox(
                         maxWidth: _cardW * scale,
                         minWidth: _cardW * scale,
                         child: Transform.translate(
-                          offset: Offset(0, (math.min(a, 1) - 1) * 6 * scale),
+                          offset: Offset(dx, (math.min(a, 1) - 1) * 6 * scale),
                           child: Transform.scale(
-                            scale: 1 - math.min(a, 1.5) * 0.1,
+                            scale: 1 - math.min(a, 1.5) * 0.13,
                             child: GestureDetector(
                               onTap: () {
                                 if (a < 0.5) {
@@ -271,7 +295,7 @@ class _AssetCarouselState extends State<AssetCarousel> {
                                     quote: q,
                                     history: widget.history[q.ticker],
                                     bandShift: o,
-                                    dim: math.min(a, 1.5) * 0.12,
+                                    dim: math.min(a, 1.5) * 0.2,
                                   ),
                                 ),
                               ),

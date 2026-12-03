@@ -93,6 +93,8 @@ class FlipCardState extends State<FlipCard>
                   if (e.kind == PointerDeviceKind.touch) _rest();
                 },
                 child: GestureDetector(
+                  // Opaco: a ponta dos cantos arredondados também vira.
+                  behavior: HitTestBehavior.opaque,
                   onTap: widget.tapToFlip ? toggle : null,
                   child: TweenAnimationBuilder<Offset>(
                     tween: Tween(end: _tilt),

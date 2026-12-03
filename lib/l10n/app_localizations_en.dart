@@ -548,6 +548,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsHint => 'Settings';
 
   @override
+  String get photoChange => 'Profile photo';
+
+  @override
+  String get photoGallery => 'Choose from gallery';
+
+  @override
+  String get photoCamera => 'Take photo';
+
+  @override
+  String get photoRemove => 'Remove photo';
+
+  @override
   String get themeLight => 'Light';
 
   @override
